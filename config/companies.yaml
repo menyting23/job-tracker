@@ -1,0 +1,22 @@
+# Discovery sources and company watchlist.
+#
+# greenhouse: companies with a public Greenhouse job board
+#   (https://boards-api.greenhouse.io/v1/boards/<slug>/jobs).
+# watchlist: target companies. Postings from these get `watchlist_boost`.
+#   Google, Meta, Microsoft, Shopee and SeaMoney have no public jobs API,
+#   so they are covered via LinkedIn job-alert emails.
+
+greenhouse:
+  - slug: agoda
+    company: Agoda
+
+watchlist:
+  - Google
+  - Meta
+  - Microsoft
+  - Shopee
+  - SeaMoney
+  - Sea
+  - Agoda
+
+watchlist_boost: 1.1

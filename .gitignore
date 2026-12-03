@@ -1,0 +1,39 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# Secrets & personal data (never commit)
+.env
+.env.*
+!.env.example
+profile/
+data/*.db
+data/private/
+data/*_real*.csv
+secrets/
+token.json
+credentials.json
+client_secret*.json
+
+# Neon / node tooling
+node_modules/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Model caches
+.cache/
+fastembed_cache/
+.neon
+
+# Neon CLI link (per-machine)
+.neon

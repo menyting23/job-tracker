@@ -1,0 +1,37 @@
+# Copy to profile/preferences.yaml (gitignored) and edit.
+# In CI, the same YAML goes into the PROFILE_PREFS_YAML secret.
+
+roles:            # title must match at least one role's keywords
+  - name: AI/ML Engineer
+    weight: 1.0
+    keywords: [machine learning, ml engineer, mlops, ai engineer, data scientist, llm]
+  - name: Data Analyst
+    weight: 0.85
+    keywords: [data analyst, business analyst, analytics]
+  - name: Data Engineer
+    weight: 0.7
+    keywords: [data engineer, data platform, analytics engineer]
+  - name: Software Engineer
+    weight: 0.7
+    keywords: [software engineer, backend engineer, developer]
+
+locations:        # location must match at least one entry
+  - name: Singapore
+    weight: 1.0
+    patterns: [singapore]
+  - name: Remote (APAC)
+    weight: 0.9
+    patterns: [remote]
+
+job_types: [full_time, internship, part_time, contract]
+
+# Full-time roles with these words in the title are skipped (internships exempt)
+exclude_title_keywords: [principal, staff, director, head of, vp, junior]
+
+# Skipped for every job type
+exclude_title_any: [product manager, project manager, sales, recruiter, designer]
+
+# "Remote" postings that mention these regions are skipped
+remote_exclude_regions: [united states, us only, europe, emea, uk, americas]
+
+min_score: 50     # postings below this are never sent
