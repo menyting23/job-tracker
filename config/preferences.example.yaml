@@ -25,8 +25,11 @@ locations:        # location must match at least one entry
 
 job_types: [full_time, internship, part_time, contract]
 
+# Target level, given to the LLM reranker
+seniority: early to mid career; not senior, lead or management
+
 # Full-time roles with these words in the title are skipped (internships exempt)
-exclude_title_keywords: [principal, staff, director, head of, vp, junior]
+exclude_title_keywords: [senior, sr, lead, principal, staff, manager, director, head of, vp]
 
 # Skipped for every job type
 exclude_title_any: [product manager, project manager, sales, recruiter, designer]

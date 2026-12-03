@@ -155,8 +155,13 @@ def build_rerank_prompt(cv_text: str, prefs: Preferences, postings: list[dict]) 
         f"{(p.get('description') or '')[:600]}"
         for p in postings
     )
+    level = (
+        f"\n\nTARGET LEVEL: {prefs.seniority}. Score roles above this level low."
+        if prefs.seniority
+        else ""
+    )
     return (
-        f"CANDIDATE CV:\n{cv_text[:4000]}\n\nTARGET ROLES: {targets}\n\nJOBS:\n{jobs}\n\n"
+        f"CANDIDATE CV:\n{cv_text[:4000]}\n\nTARGET ROLES: {targets}{level}\n\nJOBS:\n{jobs}\n\n"
         'Return {"results": [{"id": <int>, "score": <0-100>, '
         '"reason": "<max 25 words: why it fits or not>"}]} covering every job id.'
     )

@@ -39,6 +39,7 @@ class Preferences:
     exclude_title_any: list[str] = field(default_factory=list)
     remote_exclude_regions: list[str] = field(default_factory=list)
     min_score: float = 0.0
+    seniority: str | None = None
 
     @classmethod
     def from_dict(cls, d: dict) -> Preferences:
@@ -50,6 +51,7 @@ class Preferences:
             exclude_title_any=[k.lower() for k in d.get("exclude_title_any", [])],
             remote_exclude_regions=[k.lower() for k in d.get("remote_exclude_regions", [])],
             min_score=float(d.get("min_score", 0)),
+            seniority=d.get("seniority"),
         )
 
 

@@ -14,14 +14,16 @@ from jobtracker.matching import (
     ("title", "location", "passed", "reason"),
     [
         ("Machine Learning Engineer", "Singapore", True, None),
-        ("Lead Data Scientist - (Singapore Based)", "", True, None),  # location in title
-        ("Senior Data Analyst", "Bangkok, Thailand", True, None),
+        ("Data Scientist - (Singapore Based)", "", True, None),  # location in title
+        ("Junior Data Analyst", "Bangkok, Thailand", True, None),  # early career is wanted
+        ("Associate Data Engineer", "Singapore", True, None),
         ("Software Engineer", "Remote", True, None),
         ("Software Engineer", "Remote - United States", False, "remote_region_excluded"),
         ("Accountant", "Singapore", False, "role_mismatch"),
         ("Data Engineer", "Tokyo, Japan", False, "location_mismatch"),
+        ("Senior Data Analyst", "Singapore", False, "seniority:senior"),
+        ("Lead Data Scientist", "Singapore", False, "seniority:lead"),
         ("Principal Data Scientist", "Singapore", False, "seniority:principal"),
-        ("Junior Data Analyst", "Singapore", False, "seniority:junior"),
         ("Senior Product Manager, AI", "Singapore", False, "excluded_title:product manager"),
         ("AI Sales Lead", "Singapore", False, "excluded_title:sales"),
     ],
@@ -34,8 +36,8 @@ def test_hard_filter(prefs, title, location, passed, reason):
 
 
 def test_internships_exempt_from_seniority(prefs):
-    # "Junior" would normally be excluded for full-time roles
-    r = hard_filter("Junior Machine Learning Intern", "Singapore", prefs)
+    # "Lead" would normally be excluded for full-time roles
+    r = hard_filter("Machine Learning Intern, Lead Generation team", "Singapore", prefs)
     assert r.passed and r.job_type == "internship"
 
 
@@ -96,3 +98,4 @@ def test_rerank_prompt_contains_jobs(prefs):
         [{"id": 7, "title": "ML Engineer", "company": "A", "location": "SG", "description": "d"}],
     )
     assert "id=7" in prompt and "my cv" in prompt and "AI/ML Engineer" in prompt
+    assert "TARGET LEVEL: early to mid career" in prompt
