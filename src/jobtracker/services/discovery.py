@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 
@@ -10,7 +11,7 @@ from sqlalchemy import func, select, tuple_
 from sqlalchemy.orm import Session
 
 from jobtracker.config import Settings, get_settings
-from jobtracker.fetchers import greenhouse, linkedin_email
+from jobtracker.fetchers import ashby, greenhouse, lever, linkedin_email
 from jobtracker.fetchers.base import RawPosting
 from jobtracker.matching import (
     combine,
@@ -56,15 +57,27 @@ class DiscoveryReport:
 # ---------------------------------------------------------------- fetch
 
 
+ATS_FETCHERS = {"greenhouse": greenhouse, "lever": lever, "ashby": ashby}
+
+
 def fetch_all(settings: Settings, companies: dict, report: DiscoveryReport) -> list[RawPosting]:
     raw: list[RawPosting] = []
-    for entry in companies.get("greenhouse", []):
-        try:
-            got = greenhouse.fetch(entry["slug"], entry.get("company", entry["slug"].title()))
-            raw.extend(got)
-            log.info("greenhouse/%s: %d postings", entry["slug"], len(got))
-        except Exception as exc:  # one source failing must not kill the run
-            report.warnings.append(f"greenhouse/{entry.get('slug')}: {exc}")
+    jobs = [(ats, entry) for ats in ATS_FETCHERS for entry in companies.get(ats, []) or []]
+
+    def _one(ats: str, entry: dict) -> list[RawPosting]:
+        name = entry.get("company", entry["slug"].title())
+        return ATS_FETCHERS[ats].fetch(entry["slug"], name)
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        futures = {pool.submit(_one, ats, e): (ats, e) for ats, e in jobs}
+        for fut in as_completed(futures):
+            ats, entry = futures[fut]
+            try:
+                got = fut.result()
+                raw.extend(got)
+                log.info("%s/%s: %d postings", ats, entry["slug"], len(got))
+            except Exception as exc:  # one source failing must not kill the run
+                report.warnings.append(f"{ats}/{entry.get('slug')}: {exc}")
     if settings.gmail_refresh_token:
         try:
             got = linkedin_email.fetch(settings)

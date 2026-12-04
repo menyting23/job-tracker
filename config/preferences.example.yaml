@@ -22,6 +22,7 @@ locations:        # location must match at least one entry
   - name: Remote (APAC)
     weight: 0.9
     patterns: [remote]
+    requires: [apac, asia, singapore, anywhere, worldwide]   # plain "Remote" is usually US-only
 
 job_types: [full_time, internship, part_time, contract]
 

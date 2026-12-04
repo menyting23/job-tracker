@@ -68,3 +68,60 @@ def test_greenhouse_parse():
     )
     assert p.description == "Build ML models"
     assert p.posted_at.year == 2026
+
+
+def test_lever_parse():
+    from jobtracker.fetchers import lever
+
+    payload = [
+        {
+            "id": "abc",
+            "text": "Data Analyst",
+            "hostedUrl": "https://jobs.lever.co/x/abc",
+            "categories": {"location": "Singapore"},
+            "workplaceType": "onsite",
+            "descriptionPlain": "SQL and Python",
+            "createdAt": 1781765419816,
+        },
+        {
+            "id": "def",
+            "text": "ML Engineer",
+            "hostedUrl": "https://jobs.lever.co/x/def",
+            "categories": {"allLocations": ["Singapore", "Jakarta"]},
+            "workplaceType": "remote",
+        },
+    ]
+    a, b = lever.parse_jobs(payload, "Ninja Van")
+    assert (a.source, a.external_id, a.title, a.location) == (
+        "lever",
+        "abc",
+        "Data Analyst",
+        "Singapore",
+    )
+    assert a.posted_at.year == 2026 and a.description == "SQL and Python"
+    assert b.location == "Remote - Singapore; Jakarta"
+
+
+def test_ashby_parse():
+    from jobtracker.fetchers import ashby
+
+    payload = {
+        "jobs": [
+            {
+                "id": "1",
+                "title": "AI Engineer",
+                "location": "Singapore",
+                "secondaryLocations": [{"location": "Tokyo"}],
+                "isRemote": False,
+                "jobUrl": "https://jobs.ashbyhq.com/x/1",
+                "descriptionPlain": "LLMs",
+                "publishedAt": "2026-11-20T14:38:33.614+00:00",
+                "isListed": True,
+            },
+            {"id": "2", "title": "SWE", "location": "APAC", "isRemote": True, "jobUrl": "u"},
+            {"id": "3", "title": "Hidden", "location": "Singapore", "isListed": False},
+        ]
+    }
+    a, b = ashby.parse_jobs(payload, "OpenAI")
+    assert (a.source, a.title, a.location) == ("ashby", "AI Engineer", "Singapore; Tokyo")
+    assert b.location == "Remote - APAC"

@@ -10,7 +10,7 @@ Built with Python 3.12, FastAPI, SQLAlchemy 2, Alembic, Postgres (Neon) with pgv
 ```
  Sources                    Pipeline                                   Output
  -------                    --------                                   ------
- Greenhouse API (Agoda) ─┐   dedupe ─► hard filters ─► embeddings ─►   Telegram daily digest
+ Greenhouse/Lever/Ashby ─┐   dedupe ─► hard filters ─► embeddings ─►   Telegram daily digest
  LinkedIn alert emails ──┘   (role, location, seniority,   (bge-small,      `jt apply <id>` ─► applications
    (Gmail API, read-only)     job type)                   cosine vs CV)
                                                   └─► LLM rerank top 15 (score + reason; falls back to embeddings)
@@ -83,7 +83,7 @@ jt dismiss 499
 4. **Final score** = base score × role weight × location weight × watchlist boost. Postings below `min_score` are never sent.
 
 **Sources** (in [config/companies.yaml](config/companies.yaml)):
-- **Greenhouse public boards**, e.g. Agoda.
+- **Public job-board APIs** (Greenhouse, Lever, Ashby) for about 25 tech companies with Singapore/APAC roles, such as OpenAI, Databricks, Datadog, Supabase, ClickHouse, GitLab and Agoda. Tech only: no banks, fintech or crypto.
 - **LinkedIn job-alert emails**, read through the Gmail API with the `gmail.readonly` scope. Google, Meta, Microsoft, Shopee and Sea have no public jobs API, so this is how they're covered.
 - LinkedIn itself is **not** scraped, because that breaks its terms of service.
 

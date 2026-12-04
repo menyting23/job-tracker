@@ -17,8 +17,9 @@ from jobtracker.matching import (
         ("Data Scientist - (Singapore Based)", "", True, None),  # location in title
         ("Junior Data Analyst", "Bangkok, Thailand", True, None),  # early career is wanted
         ("Associate Data Engineer", "Singapore", True, None),
-        ("Software Engineer", "Remote", True, None),
-        ("Software Engineer", "Remote - United States", False, "remote_region_excluded"),
+        ("Software Engineer", "Remote - APAC", True, None),
+        ("Software Engineer", "Remote - United States", False, "location_mismatch"),
+        ("Software Engineer", "Remote - Asia or United States", False, "remote_region_excluded"),
         ("Accountant", "Singapore", False, "role_mismatch"),
         ("Data Engineer", "Tokyo, Japan", False, "location_mismatch"),
         ("Senior Data Analyst", "Singapore", False, "seniority:senior"),
@@ -99,3 +100,20 @@ def test_rerank_prompt_contains_jobs(prefs):
     )
     assert "id=7" in prompt and "my cv" in prompt and "AI/ML Engineer" in prompt
     assert "TARGET LEVEL: early to mid career" in prompt
+
+
+@pytest.mark.parametrize(
+    ("location", "expected"),
+    [
+        ("Remote - APAC", "Remote (APAC)"),
+        ("Remote, Asia Pacific", "Remote (APAC)"),
+        ("Remote", None),  # plain remote is usually US-only
+        ("Remote - Germany", None),
+        ("Singapore; Remote", "Singapore"),
+    ],
+)
+def test_remote_requires_region(prefs, location, expected):
+    from jobtracker.matching import match_location
+
+    loc = match_location(location, prefs)
+    assert (loc.name if loc else None) == expected

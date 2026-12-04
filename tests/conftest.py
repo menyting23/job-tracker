@@ -77,7 +77,12 @@ PREFS = {
     ],
     "locations": [
         {"name": "Singapore", "weight": 1.0, "patterns": ["singapore"]},
-        {"name": "Remote (APAC)", "weight": 0.9, "patterns": ["remote"]},
+        {
+            "name": "Remote (APAC)",
+            "weight": 0.9,
+            "patterns": ["remote"],
+            "requires": ["apac", "asia", "anywhere"],
+        },
         {"name": "Bangkok", "weight": 0.75, "patterns": ["bangkok"]},
     ],
     "job_types": ["full_time", "internship", "part_time", "contract"],

@@ -1,15 +1,47 @@
 # Discovery sources and company watchlist.
 #
-# greenhouse: companies with a public Greenhouse job board
-#   (https://boards-api.greenhouse.io/v1/boards/<slug>/jobs).
-# watchlist: target companies. Postings from these get `watchlist_boost`.
-#   Google, Meta, Microsoft, Shopee and SeaMoney have no public jobs API,
-#   so they are covered via LinkedIn job-alert emails.
+# Tech companies only (no banks, fintech or crypto), each with Singapore/APAC
+# roles on a public job-board API:
+#   greenhouse: https://boards-api.greenhouse.io/v1/boards/<slug>/jobs
+#   lever:      https://api.lever.co/v0/postings/<slug>
+#   ashby:      https://api.ashbyhq.com/posting-api/job-board/<slug>
+# Counts in comments = Singapore/APAC roles when added (Dec 2026).
+#
+# Google, Meta, Microsoft, Shopee and Sea have no public jobs API; they come
+# from LinkedIn job-alert emails (Gmail).
 
 greenhouse:
-  - slug: agoda
-    company: Agoda
+  - {slug: agoda, company: Agoda}               # 9
+  - {slug: databricks, company: Databricks}     # 35
+  - {slug: fivetran, company: Fivetran}         # 28
+  - {slug: datadog, company: Datadog}           # 19
+  - {slug: riotgames, company: Riot Games}      # 14
+  - {slug: gitlab, company: GitLab}             # 10
+  - {slug: anthropic, company: Anthropic}       # 10
+  - {slug: mongodb, company: MongoDB}           # 8
+  - {slug: pinterest, company: Pinterest}       # 8
+  - {slug: twilio, company: Twilio}             # 7
+  - {slug: okta, company: Okta}                 # 6
+  - {slug: airbnb, company: Airbnb}             # 6
+  - {slug: elastic, company: Elastic}           # 4
+  - {slug: dropbox, company: Dropbox}           # 2
+  - {slug: roblox, company: Roblox}             # 2
 
+lever:
+  - {slug: ninjavan, company: Ninja Van}        # 3
+
+ashby:
+  - {slug: openai, company: OpenAI}             # 42
+  - {slug: clickhouse, company: ClickHouse}     # 18
+  - {slug: notion, company: Notion}             # 7
+  - {slug: supabase, company: Supabase}         # 7
+  - {slug: snowflake, company: Snowflake}       # 6
+  - {slug: temporal, company: Temporal}         # 6
+  - {slug: langchain, company: LangChain}       # 3
+  - {slug: cohere, company: Cohere}             # 2
+  - {slug: redis, company: Redis}               # 2
+
+# Target companies: postings get `watchlist_boost`.
 watchlist:
   - Google
   - Meta

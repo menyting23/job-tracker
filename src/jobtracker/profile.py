@@ -26,6 +26,8 @@ class LocationPref:
     name: str
     weight: float
     patterns: list[str]
+    # If set, at least one of these must also appear (e.g. Remote must say APAC/Asia)
+    requires: list[str] = field(default_factory=list)
 
 
 @dataclass

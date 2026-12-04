@@ -48,7 +48,12 @@ def match_role(title: str, prefs: Preferences) -> RolePref | None:
 
 def match_location(location: str | None, prefs: Preferences) -> LocationPref | None:
     loc = location or ""
-    hits = [lp for lp in prefs.locations if any(_has(loc, p) for p in lp.patterns)]
+    hits = [
+        lp
+        for lp in prefs.locations
+        if any(_has(loc, p) for p in lp.patterns)
+        and (not lp.requires or any(_has(loc, r) for r in lp.requires))
+    ]
     return max(hits, key=lambda lp: lp.weight) if hits else None
 
 
