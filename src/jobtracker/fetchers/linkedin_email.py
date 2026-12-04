@@ -45,7 +45,13 @@ def _is_noise(line: str) -> bool:
         return True
     if low.startswith(("view job", "http", "this company is", "apply with", "unsubscribe")):
         return True
-    if re.fullmatch(r"\d+\s+(connections?|alumni|applicants?).*", low):
+    # Social-proof lines: "17 company alumni", "1 company alum", "3,751 school alumni",
+    # "2 connections", "25 applicants"
+    if re.fullmatch(
+        r"[\d,]+\+?\s+(company\s+|school\s+)?(alum|alumni|connections?|applicants?)\b.*", low
+    ):
+        return True
+    if low in {"fast growing", "top applicant", "in your network", "hiring now"}:
         return True
     if re.search(r"\b(school alumni|connection works here|connections work here)\b", low):
         return True

@@ -13,6 +13,8 @@ def test_linkedin_plaintext():
         ("Data Analyst", "Shopee", "Singapore", "4012345678"),
         ("Machine Learning Engineer, Ads", "Sea", "Singapore (Hybrid)", "4087654321"),
         ("Data Engineer", "Google", "Singapore", "4011112222"),
+        ("Linux Software Engineer - Ubuntu (multiple roles)", "Canonical", "Bangkok", "4487879042"),
+        ("Data Engineer (MSF)", "GovTech Singapore", "Singapore", "4497631223"),
     ]
     assert posts[0].url == "https://www.linkedin.com/jobs/view/4012345678/"  # tracking stripped
     assert all(p.source == "linkedin_email" for p in posts)
