@@ -17,7 +17,7 @@ concurrency:
 jobs:
   discover:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
       DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
@@ -29,6 +29,8 @@ jobs:
       GMAIL_REFRESH_TOKEN: ${{ secrets.GMAIL_REFRESH_TOKEN }}
       PROFILE_CV_TEXT: ${{ secrets.PROFILE_CV_TEXT }}
       PROFILE_PREFS_YAML: ${{ secrets.PROFILE_PREFS_YAML }}
+      # Repo variable; set to 1 to fetch LinkedIn descriptions (best effort)
+      LINKEDIN_DESCRIPTIONS: ${{ vars.LINKEDIN_DESCRIPTIONS }}
       FASTEMBED_CACHE_PATH: ${{ github.workspace }}/.fastembed
       HF_HUB_DISABLE_PROGRESS_BARS: "1"
     steps:

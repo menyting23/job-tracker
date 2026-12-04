@@ -285,5 +285,126 @@ def gmail_check(limit: int = 5):
         typer.echo(f"  {p.title} | {p.company} | {p.location} | {p.url}")
 
 
+@app.command("fetch-descriptions")
+def fetch_descriptions(
+    limit: Annotated[int, typer.Option("--limit", "-n")] = 50,
+    retry_failed: Annotated[bool, typer.Option(help="Also retry postings marked failed")] = True,
+):
+    """Fetch LinkedIn job descriptions for matched postings (best effort, slow)."""
+    logging.basicConfig(level=logging.WARNING)
+    with session_scope() as s:
+        r = discovery.catch_up_descriptions(s, limit=limit, retry_failed=retry_failed)
+        typer.echo(
+            f"fetched={r.descriptions_fetched} blocked={r.descriptions_blocked} "
+            f"still_pending={r.descriptions_pending} rescored={r.scored}"
+        )
+        for w in r.warnings:
+            typer.secho(f"warning: {w}", fg="yellow")
+
+
+@app.command()
+def skills(
+    backfill: Annotated[bool, typer.Option(help="Extract skills for all matched postings")] = False,
+    send: Annotated[bool, typer.Option(help="Send the weekly report to Telegram")] = False,
+    role: Annotated[str | None, typer.Option(help="Only postings matched to this role")] = None,
+    min_score: Annotated[float | None, typer.Option()] = None,
+    refresh_cv: Annotated[bool, typer.Option(help="Re-extract skills from the CV")] = False,
+    top: Annotated[int, typer.Option("--top", "-n")] = 15,
+    include_soft: Annotated[bool, typer.Option(help="Include soft skills/languages")] = False,
+):
+    """Skills gap: what matched postings ask for that your CV lacks."""
+    from jobtracker.profile import load_profile
+    from jobtracker.services import skills as sk
+
+    logging.basicConfig(level=logging.WARNING)
+    settings = get_settings()
+    cv_text = load_profile(settings).cv_text
+    warnings: list[str] = []
+    with session_scope() as s:
+        if backfill:
+            todo = sk.postings_needing_skills(s)
+            n = sk.extract_posting_skills(s, todo, settings, warnings, commit=True)
+            typer.echo(f"extracted skills for {n} postings")
+        if refresh_cv:
+            sk.get_cv_skills(s, cv_text, settings, warnings, refresh=True)
+        if send:
+            sk.send_weekly_report(s, settings, cv_text, warnings)
+            typer.secho("Weekly skills report sent", fg="green")
+        report, cv, covered = sk.build_gap_report(
+            s, settings, cv_text, warnings, role=role, min_score=min_score
+        )
+    for w in warnings:
+        typer.secho(f"warning: {w}", fg="yellow")
+    typer.echo(
+        f"{report.postings} matched postings ({report.postings_with_description} with "
+        f"descriptions); CV skills: {len(cv)}"
+        + (f"; fuzzy-covered: {', '.join(sorted(covered))}" if covered else "")
+    )
+    typer.secho("\nMissing from your CV (weighted share of postings):", bold=True)
+    for r in report.missing(include_soft=include_soft, top=top):
+        roles = ", ".join(f"{k}:{v}" for k, v in sorted(r.by_role.items(), key=lambda x: -x[1]))
+        typer.echo(
+            f"  {r.share:5.0%}  {r.skill:<28} {r.postings:>3} postings, "
+            f"{r.required} required  [{roles}]"
+        )
+    typer.secho("\nIn demand and on your CV:", bold=True)
+    for r in report.strengths(top=10):
+        typer.echo(f"  {r.share:5.0%}  {r.skill:<28} {r.postings:>3} postings")
+
+
+@app.command()
+def stats(
+    stale_days: Annotated[int, typer.Option(help="Follow-up threshold")] = 7,
+    ghost_days: Annotated[int, typer.Option(help="Ghosted threshold")] = 30,
+):
+    """Pipeline summary: response rate, funnel, rates by source."""
+    import pandas as pd
+
+    from jobtracker.analytics import loaders
+    from jobtracker.analytics import metrics as m
+    from jobtracker.db import get_engine
+
+    apps, events, _ = loaders.load_db(get_engine())
+    s = m.summarize(apps, events, date.today(), ghost_days=ghost_days, stale_days=stale_days)
+    k = m.kpis(s)
+    n = k["applications"]
+    typer.echo(f"Applications: {n} (+{k['saved_only']} saved)")
+    if not n:
+        return
+    typer.echo(f"Response rate:  {m.fmt_rate(k['replied'], n)}")
+    typer.echo(f"Interview rate: {m.fmt_rate(k['interviewed'], n)}")
+    typer.echo(f"Offers: {k['offers']}   Active: {k['active']}   Ghosted: {k['ghosted']}")
+    if k["median_days_to_reply"] is not None:
+        typer.echo(f"Median days to reply: {k['median_days_to_reply']:.0f}")
+    typer.secho("\nFunnel", bold=True)
+    for r in m.funnel(s).itertuples():
+        conv = f"  ({r.conversion:.0%} of previous)" if pd.notna(r.conversion) else ""
+        typer.echo(f"  {r.label:<17} {r.count:>4}{conv}")
+    typer.secho("\nResponse rate by source", bold=True)
+    for r in m.rate_by(s, "source").itertuples():
+        flag = "  (small sample)" if r.small_sample else ""
+        typer.echo(f"  {r.source:<13} {r.label:>14}{flag}")
+    st = m.stale(s)
+    if len(st):
+        typer.secho(f"\nNeeds a follow-up ({stale_days}+ days quiet)", bold=True)
+        for r in st.itertuples():
+            typer.echo(f"  #{r.id} {r.company} / {r.role}: {r.days_since_activity} days")
+
+
+@app.command()
+def dashboard(demo: Annotated[bool, typer.Option(help="Synthetic data only")] = False):
+    """Launch the Streamlit dashboard."""
+    import os
+    import subprocess
+    import sys
+
+    env = {**os.environ, **({"JT_DEMO_ONLY": "1"} if demo else {})}
+    raise typer.Exit(
+        subprocess.call(
+            [sys.executable, "-m", "streamlit", "run", str(ROOT / "app" / "dashboard.py")], env=env
+        )
+    )
+
+
 if __name__ == "__main__":
     app()

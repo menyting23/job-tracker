@@ -3,6 +3,7 @@ from __future__ import annotations
 from functools import lru_cache
 from pathlib import Path
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -40,6 +41,11 @@ class Settings(BaseSettings):
     gmail_refresh_token: str | None = None
     gmail_query: str = "from:jobalerts-noreply@linkedin.com newer_than:2d"
 
+    # LinkedIn description fetch (None = use companies.yaml `linkedin_descriptions`)
+    linkedin_descriptions: bool | None = None
+    linkedin_desc_max: int = 20
+    linkedin_desc_delay: float = 4.0
+
     # Profile: file paths locally, inline text in CI (GitHub secrets)
     profile_cv_path: Path = ROOT / "profile" / "cv.txt"
     profile_prefs_path: Path = ROOT / "profile" / "preferences.yaml"
@@ -48,6 +54,12 @@ class Settings(BaseSettings):
 
     companies_path: Path = ROOT / "config" / "companies.yaml"
     digest_size: int = 10
+    skills_per_run: int = 60
+
+    @field_validator("linkedin_descriptions", mode="before")
+    @classmethod
+    def _blank_is_none(cls, v):
+        return None if isinstance(v, str) and not v.strip() else v
 
     @property
     def sqlalchemy_url(self) -> str:

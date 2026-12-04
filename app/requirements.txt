@@ -1,0 +1,4 @@
+# Lightweight deps for the public Streamlit Cloud demo (synthetic data, no DB).
+pandas>=2.2
+plotly>=5.24
+streamlit>=1.40

@@ -10,11 +10,13 @@ from sqlalchemy import (
     Float,
     ForeignKey,
     Index,
+    Integer,
     String,
     Text,
     UniqueConstraint,
     func,
 )
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 from jobtracker.stages import EventType, Source
@@ -138,3 +140,33 @@ class JobPosting(Base):
     matched_role: Mapped[str | None] = mapped_column(String(100))
     status: Mapped[str] = mapped_column(String(20), default="new", server_default="new")
     notified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+    # Phase 3: LinkedIn description fetch + skills
+    description_status: Mapped[str] = mapped_column(
+        String(20), default="none", server_default="none"
+    )
+    description_attempts: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    description_fetched_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    skills: Mapped[list | None] = mapped_column(JSONB)
+    skills_extracted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class CVSkills(Base):
+    """Cache of skills extracted from the CV, keyed by CV text hash."""
+
+    __tablename__ = "cv_skills"
+
+    cv_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    skills: Mapped[list] = mapped_column(JSONB)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class SkillSnapshot(Base):
+    """Weekly skills-gap report, used to compute week-over-week change."""
+
+    __tablename__ = "skill_snapshots"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    taken_on: Mapped[date] = mapped_column(Date, unique=True)
+    postings: Mapped[int] = mapped_column(Integer)
+    report: Mapped[dict] = mapped_column(JSONB)

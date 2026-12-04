@@ -52,3 +52,7 @@ watchlist:
   - Agoda
 
 watchlist_boost: 1.1
+
+# Fetch LinkedIn job descriptions from the public guest page (best effort, no login).
+# Against LinkedIn's terms; off by default. Override with LINKEDIN_DESCRIPTIONS=0/1.
+linkedin_descriptions: false

@@ -7,11 +7,12 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 
+import httpx
 from sqlalchemy import func, select, tuple_
 from sqlalchemy.orm import Session
 
 from jobtracker.config import Settings, get_settings
-from jobtracker.fetchers import ashby, greenhouse, lever, linkedin_email
+from jobtracker.fetchers import ashby, greenhouse, lever, linkedin_email, linkedin_page
 from jobtracker.fetchers.base import RawPosting
 from jobtracker.matching import (
     combine,
@@ -25,6 +26,7 @@ from jobtracker.matching import (
 from jobtracker.models import Application, JobPosting
 from jobtracker.notify import telegram
 from jobtracker.profile import Profile, load_companies, load_profile
+from jobtracker.services import skills as skills_service
 from jobtracker.services.ingest import quick_add
 from jobtracker.stages import Source
 
@@ -43,6 +45,10 @@ class DiscoveryReport:
     digest: list[JobPosting] = field(default_factory=list)
     sent_messages: int = 0
     warnings: list[str] = field(default_factory=list)
+    descriptions_fetched: int = 0
+    descriptions_blocked: int = 0
+    descriptions_pending: int = 0
+    skills_extracted: int = 0
     filter_reasons: dict[str, int] = field(default_factory=dict)
 
     def summary(self) -> str:
@@ -50,7 +56,9 @@ class DiscoveryReport:
             f"fetched={self.fetched} new={self.new} dup={self.duplicates} "
             f"filtered={self.filtered} scored={self.scored} reranked={self.reranked} "
             f"llm={'yes' if self.llm_used else 'no'} digest={len(self.digest)} "
-            f"sent_msgs={self.sent_messages}"
+            f"sent_msgs={self.sent_messages} "
+            f"li_desc={self.descriptions_fetched}/blocked={self.descriptions_blocked}"
+            f"/pending={self.descriptions_pending} skills={self.skills_extracted}"
         )
 
 
@@ -168,7 +176,20 @@ def score_postings(
     profile: Profile,
     companies: dict,
     report: DiscoveryReport,
+    settings: Settings | None = None,
 ) -> None:
+    passing = filter_postings(postings, profile, report)
+    if settings is not None:
+        fetched = fetch_descriptions(session, settings, companies, report)
+        # Unsent postings that just got a description are re-embedded with the full text.
+        seen = {p.id for p in passing}
+        passing += [p for p in fetched if p.status == "new" and p.id not in seen]
+    embed_and_score(session, passing, profile, companies, report)
+
+
+def filter_postings(
+    postings: list[JobPosting], profile: Profile, report: DiscoveryReport
+) -> list[JobPosting]:
     passing = []
     for p in postings:
         fr = hard_filter(p.title, p.location, profile.prefs)
@@ -183,18 +204,170 @@ def score_postings(
         p.status = "new" if p.status == "filtered" else p.status
         p.filter_reason = None
         p.matched_role = fr.role.name
-        passing.append((p, fr))
-    if not passing:
+        if p.source == "linkedin_email" and p.description_status in (None, "none"):
+            p.description_status = "pending"
+        passing.append(p)
+    return passing
+
+
+def embed_and_score(
+    session: Session,
+    postings: list[JobPosting],
+    profile: Profile,
+    companies: dict,
+    report: DiscoveryReport,
+) -> None:
+    scored = []
+    for p in postings:
+        fr = hard_filter(p.title, p.location, profile.prefs)
+        if fr.passed:
+            scored.append((p, fr))
+    if not scored:
         return
     cv_vec = embed_profile(profile.cv_text, profile.prefs)
-    vecs = embed([posting_text(p.title, p.company, p.location, p.description) for p, _ in passing])
-    for (p, fr), vec in zip(passing, vecs, strict=True):
+    vecs = embed([posting_text(p.title, p.company, p.location, p.description) for p, _ in scored])
+    for (p, fr), vec in zip(scored, vecs, strict=True):
         sim = float(vec @ cv_vec)
         p.embedding = vec.tolist()
         p.score = combine(embedding_score(sim), fr.role, fr.location, _boost(p.company, companies))
         p.score_reason = f"Embedding match (similarity {sim:.2f}); {fr.location.name}"
         report.scored += 1
     session.flush()
+
+
+# ---------------------------------------------------------------- LinkedIn descriptions
+
+MAX_DESCRIPTION_ATTEMPTS = 3
+EXCLUDED_LINKEDIN_LEVELS = {"director", "executive"}
+
+
+def descriptions_enabled(settings: Settings, companies: dict) -> bool:
+    if settings.linkedin_descriptions is not None:
+        return settings.linkedin_descriptions
+    return bool(companies.get("linkedin_descriptions", False))
+
+
+def fetch_descriptions(
+    session: Session,
+    settings: Settings,
+    companies: dict,
+    report: DiscoveryReport,
+    *,
+    limit: int | None = None,
+    force: bool = False,
+    client: httpx.Client | None = None,
+) -> list[JobPosting]:
+    """Fetch LinkedIn descriptions for filter-passing postings, oldest first.
+
+    Stops after 2 consecutive rate-limit responses. Each failure counts as an
+    attempt; after MAX_DESCRIPTION_ATTEMPTS the posting is marked 'failed'.
+    """
+    if not (force or descriptions_enabled(settings, companies)):
+        return []
+    pending = session.scalars(
+        select(JobPosting)
+        .where(
+            JobPosting.source == "linkedin_email",
+            JobPosting.status != "filtered",
+            JobPosting.description_status.in_(["none", "pending"]),
+            JobPosting.description_attempts < MAX_DESCRIPTION_ATTEMPTS,
+        )
+        .order_by(JobPosting.first_seen_at, JobPosting.id)
+        .limit(limit or settings.linkedin_desc_max)
+    ).all()
+    if not pending:
+        return []
+    own = client is None
+    client = client or httpx.Client(timeout=20, follow_redirects=True)
+    fetched: list[JobPosting] = []
+    consecutive_429 = 0
+    try:
+        for i, p in enumerate(pending):
+            if i:
+                linkedin_page.polite_sleep(
+                    settings.linkedin_desc_delay, settings.linkedin_desc_delay / 2
+                )
+            try:
+                page = linkedin_page.fetch_page(p.external_id, client)
+                consecutive_429 = 0
+            except linkedin_page.RateLimited:
+                consecutive_429 += 1
+                report.descriptions_blocked += 1
+                _description_failed(p)
+                if consecutive_429 >= 2:
+                    report.warnings.append(
+                        "linkedin descriptions: rate limited twice in a row, stopping this run"
+                    )
+                    break
+                continue
+            except Exception as exc:
+                report.warnings.append(f"linkedin description #{p.id}: {exc}")
+                _description_failed(p)
+                continue
+            if page is None:
+                _description_failed(p)
+                continue
+            p.description = page.description
+            p.description_status = "fetched"
+            p.description_fetched_at = datetime.now(UTC)
+            level = (page.seniority or "").lower()
+            if level in EXCLUDED_LINKEDIN_LEVELS and p.status == "new":
+                p.status = "filtered"
+                p.filter_reason = f"seniority:linkedin_{level}"
+                p.score = None
+            fetched.append(p)
+            report.descriptions_fetched += 1
+    finally:
+        if own:
+            client.close()
+    report.descriptions_pending = (
+        session.scalar(
+            select(func.count()).where(
+                JobPosting.source == "linkedin_email",
+                JobPosting.status != "filtered",
+                JobPosting.description_status == "pending",
+            )
+        )
+        or 0
+    )
+    session.flush()
+    return fetched
+
+
+def _description_failed(p: JobPosting) -> None:
+    p.description_attempts = (p.description_attempts or 0) + 1
+    p.description_status = (
+        "failed" if p.description_attempts >= MAX_DESCRIPTION_ATTEMPTS else "pending"
+    )
+
+
+def catch_up_descriptions(
+    session: Session,
+    *,
+    settings: Settings | None = None,
+    profile: Profile | None = None,
+    companies: dict | None = None,
+    limit: int = 50,
+    retry_failed: bool = True,
+) -> DiscoveryReport:
+    """`jt fetch-descriptions`: fetch pending (and previously failed) descriptions now."""
+    settings = settings or get_settings()
+    profile = profile or load_profile(settings)
+    companies = companies if companies is not None else load_companies(settings)
+    report = DiscoveryReport()
+    if retry_failed:
+        for p in session.scalars(
+            select(JobPosting).where(
+                JobPosting.source == "linkedin_email",
+                JobPosting.status != "filtered",
+                JobPosting.description_status == "failed",
+            )
+        ):
+            p.description_status = "pending"
+            p.description_attempts = 0
+    fetched = fetch_descriptions(session, settings, companies, report, limit=limit, force=True)
+    embed_and_score(session, [p for p in fetched if p.status == "new"], profile, companies, report)
+    return report
 
 
 def rerank_pool(
@@ -300,6 +473,7 @@ def run_discovery(
     raw: list[RawPosting] | None = None,
     send: bool = True,
     rescore: bool = False,
+    extract_skills: bool = True,
 ) -> DiscoveryReport:
     settings = settings or get_settings()
     profile = profile or load_profile(settings)
@@ -310,11 +484,20 @@ def run_discovery(
         raw = fetch_all(settings, companies, report)
     created = upsert_postings(session, raw, report)
     to_score = rescore_existing(session) if rescore else created
-    score_postings(session, to_score, profile, companies, report)
+    score_postings(session, to_score, profile, companies, report, settings)
     rerank_pool(session, profile, companies, settings, report)
     report.digest = select_digest(session, profile, settings.digest_size)
     if send:
         send_digest(report.digest, settings, report)
+    if extract_skills and send:  # dry runs must not commit
+        try:
+            todo = skills_service.postings_needing_skills(session, limit=settings.skills_per_run)
+            session.commit()  # digest state is saved before the slow LLM step
+            report.skills_extracted = skills_service.extract_posting_skills(
+                session, todo, settings, report.warnings, commit=True
+            )
+        except Exception as exc:  # never break the digest
+            report.warnings.append(f"skills: extraction failed ({exc})")
     session.flush()
     return report
 

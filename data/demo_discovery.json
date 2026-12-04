@@ -1,0 +1,4323 @@
+{
+ "postings": [
+  {
+   "id": 1,
+   "source": "greenhouse",
+   "company": "Beacon EdTech",
+   "title": "Analytics Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "location_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 2,
+   "source": "ashby",
+   "company": "Beacon EdTech",
+   "title": "Applied Scientist",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "role_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 3,
+   "source": "linkedin_email",
+   "company": "Helix AI",
+   "title": "Data Analyst",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "seniority:senior",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 4,
+   "source": "greenhouse",
+   "company": "Granite Robotics",
+   "title": "Analytics Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "notified",
+   "score": 47.0,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Data Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "SQL",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Apache Spark",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Data Modeling",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Snowflake",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Docker",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "ETL",
+     "importance": "required",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 5,
+   "source": "linkedin_email",
+   "company": "Delta Travel",
+   "title": "MLOps Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "location_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 6,
+   "source": "greenhouse",
+   "company": "Kite Health",
+   "title": "Data Analyst",
+   "location": "Bangkok",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "location_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 7,
+   "source": "linkedin_email",
+   "company": "Helix AI",
+   "title": "Data Analyst",
+   "location": "Remote - APAC",
+   "url": null,
+   "status": "notified",
+   "score": 83.4,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Data Analyst",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "SQL",
+     "importance": "nice_to_have",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 8,
+   "source": "ashby",
+   "company": "Quartz Cloud",
+   "title": "Backend Engineer",
+   "location": "Bangkok",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "seniority:senior",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 9,
+   "source": "lever",
+   "company": "Delta Travel",
+   "title": "Platform Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "new",
+   "score": 39.4,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Software Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Java",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Docker",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "REST APIs",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Linux",
+     "importance": "nice_to_have",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 10,
+   "source": "ashby",
+   "company": "Ember Energy",
+   "title": "Applied Scientist",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "seniority:senior",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 11,
+   "source": "lever",
+   "company": "Fjord Security",
+   "title": "Product Analyst",
+   "location": "Singapore",
+   "url": null,
+   "status": "notified",
+   "score": 62.7,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Data Analyst",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "SQL",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Data Visualization",
+     "importance": "required",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 12,
+   "source": "linkedin_email",
+   "company": "Cobalt Mobility",
+   "title": "Applied Scientist",
+   "location": "Singapore",
+   "url": null,
+   "status": "applied",
+   "score": 54.2,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "AI/ML Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "PyTorch",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "LLMs",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "MLOps",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Kubernetes",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "AWS",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "SQL",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Vector Databases",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Spark",
+     "importance": "nice_to_have",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 13,
+   "source": "ashby",
+   "company": "Beacon EdTech",
+   "title": "AI Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "notified",
+   "score": 36.5,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "AI/ML Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "PyTorch",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "LLMs",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Kubernetes",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "SQL",
+     "importance": "nice_to_have",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 14,
+   "source": "greenhouse",
+   "company": "Delta Travel",
+   "title": "Backend Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "applied",
+   "score": 55.6,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Software Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Go",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "CI/CD",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Distributed Systems",
+     "importance": "required",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 15,
+   "source": "ashby",
+   "company": "Saffron Foods",
+   "title": "MLOps Engineer",
+   "location": "Remote - APAC",
+   "url": null,
+   "status": "notified",
+   "score": 47.1,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "AI/ML Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "LLMs",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Kubernetes",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Statistics",
+     "importance": "required",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 16,
+   "source": "ashby",
+   "company": "Monsoon Labs",
+   "title": "Analytics Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "notified",
+   "score": 77.5,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Data Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "SQL",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Apache Spark",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Airflow",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "dbt",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Docker",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Kubernetes",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "ETL",
+     "importance": "required",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 17,
+   "source": "greenhouse",
+   "company": "Vector Retail",
+   "title": "Data Engineer",
+   "location": "Remote - APAC",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "location_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 18,
+   "source": "ashby",
+   "company": "Fjord Security",
+   "title": "Machine Learning Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "role_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 19,
+   "source": "linkedin_email",
+   "company": "Orchid Labs",
+   "title": "Applied Scientist",
+   "location": "Singapore",
+   "url": null,
+   "status": "notified",
+   "score": 63.0,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "AI/ML Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "MLOps",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Docker",
+     "importance": "required",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 20,
+   "source": "lever",
+   "company": "Saffron Foods",
+   "title": "AI Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "new",
+   "score": 39.6,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "AI/ML Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "PyTorch",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "LLMs",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "MLOps",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Docker",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "AWS",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Vector Databases",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Statistics",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Fine-tuning",
+     "importance": "required",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 21,
+   "source": "greenhouse",
+   "company": "Saffron Foods",
+   "title": "Analytics Engineer",
+   "location": "Remote - APAC",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "location_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 22,
+   "source": "linkedin_email",
+   "company": "Ember Energy",
+   "title": "Data Platform Engineer",
+   "location": "Remote - APAC",
+   "url": null,
+   "status": "notified",
+   "score": 85.7,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Data Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "SQL",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "dbt",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Snowflake",
+     "importance": "required",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 23,
+   "source": "linkedin_email",
+   "company": "Fjord Security",
+   "title": "Software Engineer",
+   "location": "Bangkok",
+   "url": null,
+   "status": "applied",
+   "score": 73.2,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Software Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Go",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Kubernetes",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Docker",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "PostgreSQL",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "AWS",
+     "importance": "required",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 24,
+   "source": "ashby",
+   "company": "Saffron Foods",
+   "title": "AI Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "location_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 25,
+   "source": "lever",
+   "company": "Saffron Foods",
+   "title": "Machine Learning Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "role_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 26,
+   "source": "lever",
+   "company": "Kite Health",
+   "title": "Software Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "role_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 27,
+   "source": "ashby",
+   "company": "Quartz Cloud",
+   "title": "Product Analyst",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "location_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 28,
+   "source": "linkedin_email",
+   "company": "Juniper Data",
+   "title": "Software Engineer",
+   "location": "Remote - APAC",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "role_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 29,
+   "source": "linkedin_email",
+   "company": "Pulse Media",
+   "title": "Applied Scientist",
+   "location": "Singapore",
+   "url": null,
+   "status": "new",
+   "score": 50.2,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "AI/ML Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "failed",
+   "skills": [],
+   "has_description": false
+  },
+  {
+   "id": 30,
+   "source": "linkedin_email",
+   "company": "Ember Energy",
+   "title": "Software Engineer",
+   "location": "Bangkok",
+   "url": null,
+   "status": "applied",
+   "score": 75.2,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Software Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "failed",
+   "skills": [
+    {
+     "skill": "Docker",
+     "importance": "required",
+     "method": "title"
+    }
+   ],
+   "has_description": false
+  },
+  {
+   "id": 31,
+   "source": "linkedin_email",
+   "company": "Delta Travel",
+   "title": "Data Analyst",
+   "location": "Remote - APAC",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "role_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 32,
+   "source": "linkedin_email",
+   "company": "Granite Robotics",
+   "title": "Data Platform Engineer",
+   "location": "Bangkok",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "seniority:senior",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "failed",
+   "skills": null,
+   "has_description": false
+  },
+  {
+   "id": 33,
+   "source": "lever",
+   "company": "Saffron Foods",
+   "title": "Machine Learning Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "role_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 34,
+   "source": "greenhouse",
+   "company": "Monsoon Labs",
+   "title": "Software Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "dismissed",
+   "score": 74.6,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Software Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Go",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Java",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Docker",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Linux",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "CI/CD",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "AWS",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Distributed Systems",
+     "importance": "nice_to_have",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 35,
+   "source": "ashby",
+   "company": "Saffron Foods",
+   "title": "MLOps Engineer",
+   "location": "Remote - APAC",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "location_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 36,
+   "source": "ashby",
+   "company": "Cobalt Mobility",
+   "title": "Analytics Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "notified",
+   "score": 56.9,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Data Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "SQL",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Apache Spark",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "dbt",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "AWS",
+     "importance": "required",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 37,
+   "source": "ashby",
+   "company": "Vector Retail",
+   "title": "Business Intelligence Analyst",
+   "location": "Remote - APAC",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "role_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 38,
+   "source": "linkedin_email",
+   "company": "Delta Travel",
+   "title": "Applied Scientist",
+   "location": "Bangkok",
+   "url": null,
+   "status": "dismissed",
+   "score": 42.5,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "AI/ML Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "PyTorch",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "MLOps",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Kubernetes",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "RAG",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Statistics",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Fine-tuning",
+     "importance": "nice_to_have",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 39,
+   "source": "linkedin_email",
+   "company": "Kite Health",
+   "title": "Data Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "notified",
+   "score": 60.9,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Data Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "SQL",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Apache Spark",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Airflow",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Data Modeling",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Docker",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Kubernetes",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "ETL",
+     "importance": "required",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 40,
+   "source": "linkedin_email",
+   "company": "Fjord Security",
+   "title": "Product Analyst",
+   "location": "Singapore",
+   "url": null,
+   "status": "notified",
+   "score": 74.7,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Data Analyst",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "failed",
+   "skills": [],
+   "has_description": false
+  },
+  {
+   "id": 41,
+   "source": "ashby",
+   "company": "Cobalt Mobility",
+   "title": "Data Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "location_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 42,
+   "source": "greenhouse",
+   "company": "Fjord Security",
+   "title": "Data Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "role_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 43,
+   "source": "ashby",
+   "company": "Ember Energy",
+   "title": "Machine Learning Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "notified",
+   "score": 42.2,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "AI/ML Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "PyTorch",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "MLOps",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Docker",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "AWS",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "SQL",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Vector Databases",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Statistics",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Fine-tuning",
+     "importance": "required",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 44,
+   "source": "linkedin_email",
+   "company": "Monsoon Labs",
+   "title": "Machine Learning Engineer",
+   "location": "Remote - APAC",
+   "url": null,
+   "status": "notified",
+   "score": 68.8,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "AI/ML Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Kubernetes",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Docker",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "RAG",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Fine-tuning",
+     "importance": "required",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 45,
+   "source": "ashby",
+   "company": "Ember Energy",
+   "title": "Analytics Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "role_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 46,
+   "source": "linkedin_email",
+   "company": "Fjord Security",
+   "title": "Product Analyst",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "location_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 47,
+   "source": "linkedin_email",
+   "company": "Saffron Foods",
+   "title": "Applied Scientist",
+   "location": "Singapore",
+   "url": null,
+   "status": "notified",
+   "score": 89.4,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "AI/ML Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "PyTorch",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "MLOps",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Kubernetes",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Fine-tuning",
+     "importance": "required",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 48,
+   "source": "lever",
+   "company": "Pulse Media",
+   "title": "AI Engineer",
+   "location": "Bangkok",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "role_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 49,
+   "source": "ashby",
+   "company": "Delta Travel",
+   "title": "Data Platform Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "new",
+   "score": 50.9,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Data Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "SQL",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "AWS",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "ETL",
+     "importance": "required",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 50,
+   "source": "greenhouse",
+   "company": "Juniper Data",
+   "title": "Business Intelligence Analyst",
+   "location": "Singapore",
+   "url": null,
+   "status": "notified",
+   "score": 65.2,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Data Analyst",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "SQL",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Python",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Power BI",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Excel",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Stakeholder Management",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Data Visualization",
+     "importance": "required",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 51,
+   "source": "greenhouse",
+   "company": "Orchid Labs",
+   "title": "Analytics Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "notified",
+   "score": 73.7,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Data Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "SQL",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Apache Spark",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Airflow",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "dbt",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Apache Kafka",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Data Modeling",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "ETL",
+     "importance": "nice_to_have",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 52,
+   "source": "greenhouse",
+   "company": "Ember Energy",
+   "title": "MLOps Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "location_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 53,
+   "source": "greenhouse",
+   "company": "Vector Retail",
+   "title": "Backend Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "new",
+   "score": 90.1,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Software Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "TypeScript",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Kubernetes",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Docker",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Linux",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "CI/CD",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Distributed Systems",
+     "importance": "nice_to_have",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 54,
+   "source": "ashby",
+   "company": "Saffron Foods",
+   "title": "AI Engineer",
+   "location": "Bangkok",
+   "url": null,
+   "status": "notified",
+   "score": 69.3,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "AI/ML Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "LLMs",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Statistics",
+     "importance": "required",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 55,
+   "source": "greenhouse",
+   "company": "Fjord Security",
+   "title": "Data Platform Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "notified",
+   "score": 39.2,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Data Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "SQL",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Airflow",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "dbt",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "AWS",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Docker",
+     "importance": "required",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 56,
+   "source": "greenhouse",
+   "company": "Helix AI",
+   "title": "Data Platform Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "role_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 57,
+   "source": "lever",
+   "company": "Delta Travel",
+   "title": "Backend Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "notified",
+   "score": 87.3,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Software Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Java",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "TypeScript",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Docker",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "CI/CD",
+     "importance": "required",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 58,
+   "source": "linkedin_email",
+   "company": "Vector Retail",
+   "title": "Applied Scientist",
+   "location": "Remote - APAC",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "seniority:senior",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 59,
+   "source": "ashby",
+   "company": "Helix AI",
+   "title": "MLOps Engineer",
+   "location": "Remote - APAC",
+   "url": null,
+   "status": "dismissed",
+   "score": 52.6,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "AI/ML Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "PyTorch",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "LLMs",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Fine-tuning",
+     "importance": "required",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 60,
+   "source": "linkedin_email",
+   "company": "Juniper Data",
+   "title": "Software Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "notified",
+   "score": 90.3,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Software Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "failed",
+   "skills": [],
+   "has_description": false
+  },
+  {
+   "id": 61,
+   "source": "lever",
+   "company": "Vector Retail",
+   "title": "Software Engineer",
+   "location": "Bangkok",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "role_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 62,
+   "source": "ashby",
+   "company": "Kite Health",
+   "title": "MLOps Engineer",
+   "location": "Remote - APAC",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "seniority:senior",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 63,
+   "source": "greenhouse",
+   "company": "Quartz Cloud",
+   "title": "Applied Scientist",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "seniority:senior",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 64,
+   "source": "greenhouse",
+   "company": "Pulse Media",
+   "title": "Product Analyst",
+   "location": "Bangkok",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "location_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 65,
+   "source": "linkedin_email",
+   "company": "Monsoon Labs",
+   "title": "Data Engineer",
+   "location": "Remote - APAC",
+   "url": null,
+   "status": "dismissed",
+   "score": 48.4,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Data Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Apache Kafka",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Snowflake",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Kubernetes",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "ETL",
+     "importance": "nice_to_have",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 66,
+   "source": "ashby",
+   "company": "Monsoon Labs",
+   "title": "Software Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "new",
+   "score": 41.9,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Software Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Java",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Kubernetes",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "REST APIs",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Linux",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "CI/CD",
+     "importance": "nice_to_have",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 67,
+   "source": "linkedin_email",
+   "company": "Orchid Labs",
+   "title": "MLOps Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "notified",
+   "score": 56.3,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "AI/ML Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "PyTorch",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "LLMs",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Kubernetes",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Docker",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Statistics",
+     "importance": "nice_to_have",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 68,
+   "source": "lever",
+   "company": "Beacon EdTech",
+   "title": "Data Analyst",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "seniority:senior",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 69,
+   "source": "linkedin_email",
+   "company": "Juniper Data",
+   "title": "Platform Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "notified",
+   "score": 45.9,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Software Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "failed",
+   "skills": [],
+   "has_description": false
+  },
+  {
+   "id": 70,
+   "source": "greenhouse",
+   "company": "Juniper Data",
+   "title": "MLOps Engineer",
+   "location": "Bangkok",
+   "url": null,
+   "status": "new",
+   "score": 91.7,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "AI/ML Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "PyTorch",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "LLMs",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "MLOps",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Statistics",
+     "importance": "nice_to_have",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 71,
+   "source": "lever",
+   "company": "Fjord Security",
+   "title": "Data Analyst",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "role_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 72,
+   "source": "ashby",
+   "company": "Granite Robotics",
+   "title": "AI Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "new",
+   "score": 89.1,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "AI/ML Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "PyTorch",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "LLMs",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "MLOps",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Kubernetes",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Docker",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "RAG",
+     "importance": "nice_to_have",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 73,
+   "source": "greenhouse",
+   "company": "Fjord Security",
+   "title": "AI Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "location_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 74,
+   "source": "greenhouse",
+   "company": "Saffron Foods",
+   "title": "Data Platform Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "role_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 75,
+   "source": "lever",
+   "company": "Lumen Logistics",
+   "title": "Product Analyst",
+   "location": "Singapore",
+   "url": null,
+   "status": "new",
+   "score": 46.5,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Data Analyst",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "SQL",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Python",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Power BI",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Stakeholder Management",
+     "importance": "nice_to_have",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 76,
+   "source": "greenhouse",
+   "company": "Monsoon Labs",
+   "title": "Data Platform Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "notified",
+   "score": 73.8,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Data Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "SQL",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Apache Spark",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Airflow",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "dbt",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Apache Kafka",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Data Modeling",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "AWS",
+     "importance": "nice_to_have",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 77,
+   "source": "ashby",
+   "company": "Lumen Logistics",
+   "title": "Business Intelligence Analyst",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "role_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 78,
+   "source": "ashby",
+   "company": "Orchid Labs",
+   "title": "Data Analyst",
+   "location": "Bangkok",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "role_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 79,
+   "source": "ashby",
+   "company": "Ember Energy",
+   "title": "Machine Learning Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "role_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 80,
+   "source": "ashby",
+   "company": "Saffron Foods",
+   "title": "Platform Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "role_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 81,
+   "source": "linkedin_email",
+   "company": "Beacon EdTech",
+   "title": "Backend Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "notified",
+   "score": 60.1,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Software Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Go",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Docker",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "REST APIs",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Linux",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "CI/CD",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "AWS",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Distributed Systems",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Observability",
+     "importance": "required",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 82,
+   "source": "linkedin_email",
+   "company": "Nimbus Analytics",
+   "title": "Product Analyst",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "location_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 83,
+   "source": "lever",
+   "company": "Orchid Labs",
+   "title": "Software Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "role_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 84,
+   "source": "linkedin_email",
+   "company": "Monsoon Labs",
+   "title": "Platform Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "new",
+   "score": 41.1,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Software Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Java",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Kubernetes",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Docker",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "AWS",
+     "importance": "required",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 85,
+   "source": "linkedin_email",
+   "company": "Vector Retail",
+   "title": "Data Analyst",
+   "location": "Remote - APAC",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "location_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 86,
+   "source": "linkedin_email",
+   "company": "Saffron Foods",
+   "title": "Platform Engineer",
+   "location": "Bangkok",
+   "url": null,
+   "status": "dismissed",
+   "score": 43.0,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Software Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "failed",
+   "skills": [
+    {
+     "skill": "AWS",
+     "importance": "required",
+     "method": "title"
+    }
+   ],
+   "has_description": false
+  },
+  {
+   "id": 87,
+   "source": "ashby",
+   "company": "Pulse Media",
+   "title": "MLOps Engineer",
+   "location": "Remote - APAC",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "role_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 88,
+   "source": "linkedin_email",
+   "company": "Juniper Data",
+   "title": "Software Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "dismissed",
+   "score": 36.8,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Software Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "failed",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "required",
+     "method": "title"
+    },
+    {
+     "skill": "CI/CD",
+     "importance": "required",
+     "method": "title"
+    }
+   ],
+   "has_description": false
+  },
+  {
+   "id": 89,
+   "source": "linkedin_email",
+   "company": "Cobalt Mobility",
+   "title": "Data Engineer",
+   "location": "Remote - APAC",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "role_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 90,
+   "source": "lever",
+   "company": "Vector Retail",
+   "title": "Software Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "dismissed",
+   "score": 52.0,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Software Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Kubernetes",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Linux",
+     "importance": "required",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 91,
+   "source": "greenhouse",
+   "company": "Ember Energy",
+   "title": "Applied Scientist",
+   "location": "Remote - APAC",
+   "url": null,
+   "status": "new",
+   "score": 60.2,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "AI/ML Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "PyTorch",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "MLOps",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Docker",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "RAG",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Spark",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Statistics",
+     "importance": "required",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 92,
+   "source": "lever",
+   "company": "Saffron Foods",
+   "title": "Backend Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "role_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 93,
+   "source": "lever",
+   "company": "Orchid Labs",
+   "title": "Machine Learning Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "location_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 94,
+   "source": "linkedin_email",
+   "company": "Saffron Foods",
+   "title": "Data Analyst",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "role_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 95,
+   "source": "greenhouse",
+   "company": "Beacon EdTech",
+   "title": "Data Platform Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "location_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 96,
+   "source": "linkedin_email",
+   "company": "Vector Retail",
+   "title": "Software Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "notified",
+   "score": 53.8,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Software Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "failed",
+   "skills": [
+    {
+     "skill": "Java",
+     "importance": "required",
+     "method": "title"
+    }
+   ],
+   "has_description": false
+  },
+  {
+   "id": 97,
+   "source": "greenhouse",
+   "company": "Pulse Media",
+   "title": "Data Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "notified",
+   "score": 48.4,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Data Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "SQL",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Apache Spark",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "dbt",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Apache Kafka",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Docker",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "ETL",
+     "importance": "required",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 98,
+   "source": "linkedin_email",
+   "company": "Ember Energy",
+   "title": "Software Engineer",
+   "location": "Remote - APAC",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "seniority:senior",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "failed",
+   "skills": null,
+   "has_description": false
+  },
+  {
+   "id": 99,
+   "source": "lever",
+   "company": "Lumen Logistics",
+   "title": "Platform Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "location_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 100,
+   "source": "greenhouse",
+   "company": "Delta Travel",
+   "title": "Data Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "notified",
+   "score": 66.2,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Data Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "SQL",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Apache Spark",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "dbt",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Docker",
+     "importance": "required",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 101,
+   "source": "greenhouse",
+   "company": "Delta Travel",
+   "title": "AI Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "new",
+   "score": 54.6,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "AI/ML Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "LLMs",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "MLOps",
+     "importance": "required",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 102,
+   "source": "ashby",
+   "company": "Kite Health",
+   "title": "Business Intelligence Analyst",
+   "location": "Singapore",
+   "url": null,
+   "status": "notified",
+   "score": 91.6,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Data Analyst",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "SQL",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Excel",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Stakeholder Management",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Data Visualization",
+     "importance": "nice_to_have",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 103,
+   "source": "greenhouse",
+   "company": "Juniper Data",
+   "title": "Platform Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "notified",
+   "score": 38.8,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Software Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Java",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Kubernetes",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "PostgreSQL",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "REST APIs",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Observability",
+     "importance": "nice_to_have",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 104,
+   "source": "ashby",
+   "company": "Saffron Foods",
+   "title": "Backend Engineer",
+   "location": "Bangkok",
+   "url": null,
+   "status": "applied",
+   "score": 89.1,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Software Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Linux",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "CI/CD",
+     "importance": "required",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 105,
+   "source": "greenhouse",
+   "company": "Ember Energy",
+   "title": "Product Analyst",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "seniority:senior",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 106,
+   "source": "lever",
+   "company": "Saffron Foods",
+   "title": "Product Analyst",
+   "location": "Singapore",
+   "url": null,
+   "status": "new",
+   "score": 53.8,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Data Analyst",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "SQL",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Python",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Tableau",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "A/B Testing",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Stakeholder Management",
+     "importance": "required",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 107,
+   "source": "greenhouse",
+   "company": "Granite Robotics",
+   "title": "Data Analyst",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "seniority:senior",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 108,
+   "source": "lever",
+   "company": "Saffron Foods",
+   "title": "Product Analyst",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "location_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 109,
+   "source": "ashby",
+   "company": "Beacon EdTech",
+   "title": "Analytics Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "notified",
+   "score": 85.3,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Data Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "SQL",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Apache Spark",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Airflow",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Apache Kafka",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Snowflake",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Docker",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Kubernetes",
+     "importance": "required",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 110,
+   "source": "linkedin_email",
+   "company": "Cobalt Mobility",
+   "title": "Platform Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "role_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "failed",
+   "skills": null,
+   "has_description": false
+  },
+  {
+   "id": 111,
+   "source": "greenhouse",
+   "company": "Lumen Logistics",
+   "title": "Software Engineer",
+   "location": "Bangkok",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "role_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 112,
+   "source": "lever",
+   "company": "Pulse Media",
+   "title": "MLOps Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "role_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 113,
+   "source": "linkedin_email",
+   "company": "Tanjong Games",
+   "title": "AI Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "notified",
+   "score": 73.0,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "AI/ML Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "failed",
+   "skills": [
+    {
+     "skill": "LLMs",
+     "importance": "required",
+     "method": "title"
+    },
+    {
+     "skill": "MLOps",
+     "importance": "required",
+     "method": "title"
+    },
+    {
+     "skill": "AWS",
+     "importance": "nice_to_have",
+     "method": "title"
+    }
+   ],
+   "has_description": false
+  },
+  {
+   "id": 114,
+   "source": "ashby",
+   "company": "Lumen Logistics",
+   "title": "Analytics Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "location_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 115,
+   "source": "lever",
+   "company": "Pulse Media",
+   "title": "Platform Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "role_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 116,
+   "source": "linkedin_email",
+   "company": "Orchid Labs",
+   "title": "Machine Learning Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "new",
+   "score": 38.2,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "AI/ML Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "PyTorch",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Kubernetes",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Docker",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Vector Databases",
+     "importance": "required",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 117,
+   "source": "lever",
+   "company": "Delta Travel",
+   "title": "Data Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "role_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 118,
+   "source": "lever",
+   "company": "Delta Travel",
+   "title": "Business Intelligence Analyst",
+   "location": "Remote - APAC",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "seniority:senior",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 119,
+   "source": "lever",
+   "company": "Lumen Logistics",
+   "title": "Analytics Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "location_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 120,
+   "source": "linkedin_email",
+   "company": "Vector Retail",
+   "title": "Machine Learning Engineer",
+   "location": "Remote - APAC",
+   "url": null,
+   "status": "notified",
+   "score": 69.5,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "AI/ML Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "PyTorch",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "MLOps",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Docker",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Statistics",
+     "importance": "required",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 121,
+   "source": "ashby",
+   "company": "Helix AI",
+   "title": "Backend Engineer",
+   "location": "Remote - APAC",
+   "url": null,
+   "status": "notified",
+   "score": 35.3,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Software Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Go",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Kubernetes",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Docker",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "REST APIs",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Linux",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "CI/CD",
+     "importance": "nice_to_have",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 122,
+   "source": "lever",
+   "company": "Vector Retail",
+   "title": "Software Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "new",
+   "score": 50.3,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Software Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Go",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Docker",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "REST APIs",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Linux",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "CI/CD",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "AWS",
+     "importance": "required",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 123,
+   "source": "lever",
+   "company": "Helix AI",
+   "title": "Data Platform Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "location_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 124,
+   "source": "linkedin_email",
+   "company": "Beacon EdTech",
+   "title": "Data Platform Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "role_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "failed",
+   "skills": null,
+   "has_description": false
+  },
+  {
+   "id": 125,
+   "source": "greenhouse",
+   "company": "Tanjong Games",
+   "title": "Backend Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "seniority:senior",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 126,
+   "source": "greenhouse",
+   "company": "Fjord Security",
+   "title": "Business Intelligence Analyst",
+   "location": "Remote - APAC",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "role_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 127,
+   "source": "greenhouse",
+   "company": "Ember Energy",
+   "title": "Backend Engineer",
+   "location": "Remote - APAC",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "location_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 128,
+   "source": "ashby",
+   "company": "Lumen Logistics",
+   "title": "Business Intelligence Analyst",
+   "location": "Singapore",
+   "url": null,
+   "status": "notified",
+   "score": 72.5,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Data Analyst",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "SQL",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Tableau",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Statistics",
+     "importance": "nice_to_have",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 129,
+   "source": "ashby",
+   "company": "Juniper Data",
+   "title": "Business Intelligence Analyst",
+   "location": "Singapore",
+   "url": null,
+   "status": "notified",
+   "score": 69.9,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Data Analyst",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "SQL",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Tableau",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Statistics",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "A/B Testing",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Stakeholder Management",
+     "importance": "required",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 130,
+   "source": "linkedin_email",
+   "company": "Pulse Media",
+   "title": "Data Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "new",
+   "score": 89.8,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Data Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "SQL",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Apache Spark",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Airflow",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Data Modeling",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Snowflake",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "ETL",
+     "importance": "nice_to_have",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 131,
+   "source": "lever",
+   "company": "Cobalt Mobility",
+   "title": "Business Intelligence Analyst",
+   "location": "Singapore",
+   "url": null,
+   "status": "notified",
+   "score": 59.3,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Data Analyst",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "SQL",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Python",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Tableau",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "A/B Testing",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Power BI",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Excel",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Stakeholder Management",
+     "importance": "nice_to_have",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 132,
+   "source": "greenhouse",
+   "company": "Kite Health",
+   "title": "Product Analyst",
+   "location": "Singapore",
+   "url": null,
+   "status": "notified",
+   "score": 84.2,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Data Analyst",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "SQL",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Statistics",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Data Visualization",
+     "importance": "required",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 133,
+   "source": "lever",
+   "company": "Monsoon Labs",
+   "title": "Data Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "notified",
+   "score": 43.1,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Data Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "SQL",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Apache Spark",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "dbt",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Apache Kafka",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "ETL",
+     "importance": "required",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 134,
+   "source": "linkedin_email",
+   "company": "Orchid Labs",
+   "title": "Backend Engineer",
+   "location": "Bangkok",
+   "url": null,
+   "status": "new",
+   "score": 62.9,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Software Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "failed",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "nice_to_have",
+     "method": "title"
+    },
+    {
+     "skill": "CI/CD",
+     "importance": "required",
+     "method": "title"
+    }
+   ],
+   "has_description": false
+  },
+  {
+   "id": 135,
+   "source": "lever",
+   "company": "Kite Health",
+   "title": "Platform Engineer",
+   "location": "Remote - APAC",
+   "url": null,
+   "status": "filtered",
+   "score": null,
+   "score_reason": null,
+   "matched_role": null,
+   "filter_reason": "role_mismatch",
+   "first_seen_at": null,
+   "notified_at": null,
+   "description_status": "fetched",
+   "skills": null,
+   "has_description": true
+  },
+  {
+   "id": 136,
+   "source": "linkedin_email",
+   "company": "Monsoon Labs",
+   "title": "Data Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "applied",
+   "score": 40.0,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Data Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "failed",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "nice_to_have",
+     "method": "title"
+    },
+    {
+     "skill": "SQL",
+     "importance": "nice_to_have",
+     "method": "title"
+    }
+   ],
+   "has_description": false
+  },
+  {
+   "id": 137,
+   "source": "ashby",
+   "company": "Granite Robotics",
+   "title": "Data Platform Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "applied",
+   "score": 50.2,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Data Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "SQL",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "AWS",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Snowflake",
+     "importance": "nice_to_have",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 138,
+   "source": "linkedin_email",
+   "company": "Tanjong Games",
+   "title": "Data Platform Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "notified",
+   "score": 80.3,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Data Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "SQL",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Apache Spark",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Data Modeling",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "ETL",
+     "importance": "nice_to_have",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 139,
+   "source": "ashby",
+   "company": "Quartz Cloud",
+   "title": "Analytics Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "notified",
+   "score": 67.9,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Data Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "SQL",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Apache Spark",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Airflow",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Data Modeling",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "AWS",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Snowflake",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Docker",
+     "importance": "nice_to_have",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  },
+  {
+   "id": 140,
+   "source": "lever",
+   "company": "Kite Health",
+   "title": "Data Platform Engineer",
+   "location": "Singapore",
+   "url": null,
+   "status": "notified",
+   "score": 70.7,
+   "score_reason": "Synthetic demo posting",
+   "matched_role": "Data Engineer",
+   "filter_reason": null,
+   "first_seen_at": null,
+   "notified_at": true,
+   "description_status": "fetched",
+   "skills": [
+    {
+     "skill": "Python",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "SQL",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Apache Spark",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "Data Modeling",
+     "importance": "required",
+     "method": "llm"
+    },
+    {
+     "skill": "AWS",
+     "importance": "nice_to_have",
+     "method": "llm"
+    },
+    {
+     "skill": "Kubernetes",
+     "importance": "required",
+     "method": "llm"
+    }
+   ],
+   "has_description": true
+  }
+ ],
+ "cv_skills": [
+  "Python",
+  "SQL",
+  "PyTorch",
+  "scikit-learn",
+  "Pandas",
+  "AWS",
+  "Git",
+  "CI/CD",
+  "Machine Learning",
+  "Deep Learning",
+  "Data Visualization",
+  "Statistics",
+  "Stakeholder Management",
+  "Excel"
+ ]
+}
