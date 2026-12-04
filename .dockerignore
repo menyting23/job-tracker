@@ -1,0 +1,10 @@
+venv/
+.venv/
+.env
+.env.*
+profile/
+node_modules/
+.git/
+.pytest_cache/
+.ruff_cache/
+.neon

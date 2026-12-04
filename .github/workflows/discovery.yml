@@ -32,17 +32,17 @@ jobs:
       FASTEMBED_CACHE_PATH: ${{ github.workspace }}/.fastembed
       HF_HUB_DISABLE_PROGRESS_BARS: "1"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: requirements.txt
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: .fastembed
           key: fastembed-bge-small-en-v1.5
-      - run: pip install -r requirements.txt && pip install -e .
+      - run: pip install -r requirements.txt && pip install -e . && mkdir -p .fastembed
       - name: Migrate
         run: alembic upgrade head
       - name: Discover
