@@ -193,3 +193,23 @@ def test_digest_formatting_escapes_and_splits():
     msgs = telegram.format_digest(many)
     assert len(msgs) > 1 and all(len(m) <= 4096 for m in msgs)
     assert telegram.format_digest([]) == []
+
+
+def test_excluded_companies_are_filtered(session, profile, sent):
+    companies = {**COMPANIES, "exclude_companies": ["Binance", "Bank", "Citi"]}
+    batch = [
+        raw(201, "Machine Learning Engineer", company="Binance"),
+        raw(202, "Machine Learning Engineer", company="Bank of Singapore"),
+        raw(203, "Machine Learning Engineer", company="Citizens Robotics"),  # not "Citi"
+    ]
+    report = discovery.run_discovery(
+        session, settings=settings(), profile=profile, companies=companies, raw=batch
+    )
+    by_co = {
+        p.company: p
+        for p in session.query(JobPosting).filter(JobPosting.external_id.in_(["201", "202", "203"]))
+    }
+    assert by_co["Binance"].filter_reason == "excluded_company:Binance"
+    assert by_co["Bank of Singapore"].status == "filtered"
+    assert by_co["Citizens Robotics"].status != "filtered"
+    assert report.filter_reasons["excluded_company"] == 2

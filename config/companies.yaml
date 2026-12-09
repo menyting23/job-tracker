@@ -56,3 +56,64 @@ watchlist_boost: 1.1
 # Fetch LinkedIn job descriptions from the public guest page (best effort, no login).
 # Against LinkedIn's terms; off by default. Override with LINKEDIN_DESCRIPTIONS=0/1.
 linkedin_descriptions: false
+
+# Never send postings from these companies (e.g. banks, fintech, crypto that
+# arrive via LinkedIn alerts). Whole-word, case-insensitive match on the
+# company name, so "Citi" won't match "Citizens".
+exclude_companies:
+  # crypto
+  - Binance
+  - OKX
+  - Coinbase
+  - Crypto.com
+  - Bybit
+  - Kraken
+  - Gemini
+  - Bitget
+  - KuCoin
+  - Gate.io
+  - Ripple
+  - Circle
+  # banks & wealth
+  - DBS
+  - OCBC
+  - UOB
+  - Standard Chartered
+  - Citi
+  - Citibank
+  - HSBC
+  - JPMorgan
+  - J.P. Morgan
+  - Goldman Sachs
+  - Morgan Stanley
+  - Deutsche Bank
+  - Barclays
+  - BNP Paribas
+  - UBS
+  - Julius Baer
+  - Maybank
+  - CIMB
+  - Bank
+  # payments & fintech
+  - Visa
+  - Mastercard
+  - American Express
+  - PayPal
+  - Stripe
+  - Airwallex
+  - Wise
+  - Revolut
+  - Nium
+  - Thunes
+  - Xendit
+  - Adyen
+  - Capco
+  # trading & asset management
+  - Citadel
+  - Jane Street
+  - Optiver
+  - BlackRock
+  - Point72
+  - Millennium
+  - GIC
+  - Temasek

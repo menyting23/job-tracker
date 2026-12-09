@@ -14,6 +14,7 @@ from sqlalchemy.orm import Session
 from jobtracker.config import Settings, get_settings
 from jobtracker.fetchers import ashby, greenhouse, lever, linkedin_email, linkedin_page
 from jobtracker.fetchers.base import RawPosting
+from jobtracker.matching import _has as _has_word
 from jobtracker.matching import (
     combine,
     embed,
@@ -178,7 +179,7 @@ def score_postings(
     report: DiscoveryReport,
     settings: Settings | None = None,
 ) -> None:
-    passing = filter_postings(postings, profile, report)
+    passing = filter_postings(postings, profile, report, companies)
     if settings is not None:
         fetched = fetch_descriptions(session, settings, companies, report)
         # Unsent postings that just got a description are re-embedded with the full text.
@@ -187,12 +188,27 @@ def score_postings(
     embed_and_score(session, passing, profile, companies, report)
 
 
+def excluded_company(company: str | None, companies: dict) -> str | None:
+    """Return the matching exclude_companies entry (word match, case-insensitive)."""
+    name = company or ""
+    for term in companies.get("exclude_companies", []) or []:
+        if _has_word(name, term):
+            return term
+    return None
+
+
 def filter_postings(
-    postings: list[JobPosting], profile: Profile, report: DiscoveryReport
+    postings: list[JobPosting],
+    profile: Profile,
+    report: DiscoveryReport,
+    companies: dict | None = None,
 ) -> list[JobPosting]:
     passing = []
     for p in postings:
         fr = hard_filter(p.title, p.location, profile.prefs)
+        bad_co = excluded_company(p.company, companies or {})
+        if bad_co:
+            fr.passed, fr.reason = False, f"excluded_company:{bad_co}"
         if not fr.passed:
             p.status = "filtered"
             p.filter_reason = fr.reason
