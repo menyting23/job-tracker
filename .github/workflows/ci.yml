@@ -31,3 +31,14 @@ jobs:
       - run: pip install -r requirements-dev.txt && pip install -e .
       - run: ruff check . && ruff format --check .
       - run: pytest -q
+
+  bot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npx tsc -p tsconfig.json

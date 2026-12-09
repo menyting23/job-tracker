@@ -28,6 +28,9 @@ class Settings(BaseSettings):
     # Telegram
     telegram_bot_token: str | None = None
     telegram_chat_id: str | None = None
+    # Instant bot commands: Neon Function webhook (see bot/index.ts)
+    telegram_webhook_url: str | None = None
+    telegram_webhook_secret: str | None = None
 
     # LLM rerank (any OpenAI-compatible endpoint; default Groq free tier)
     llm_base_url: str = "https://api.groq.com/openai/v1"

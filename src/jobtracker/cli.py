@@ -238,7 +238,14 @@ def telegram_chat_id(save: Annotated[bool, typer.Option(help="Write to .env")] =
     if not token:
         typer.secho("TELEGRAM_BOT_TOKEN missing in .env", fg="red")
         raise typer.Exit(1)
-    chats = get_chat_ids(token)
+    try:
+        chats = get_chat_ids(token)
+    except Exception as exc:
+        typer.secho(
+            f"{exc}\nIf the webhook is active, chat ids are in the telegram_updates table.",
+            fg="yellow",
+        )
+        raise typer.Exit(1) from exc
     if not chats:
         typer.secho("No messages yet: send any message to your bot, then retry.", fg="yellow")
         raise typer.Exit(1)
@@ -403,6 +410,47 @@ def dashboard(demo: Annotated[bool, typer.Option(help="Synthetic data only")] = 
         subprocess.call(
             [sys.executable, "-m", "streamlit", "run", str(ROOT / "app" / "dashboard.py")], env=env
         )
+    )
+
+
+@app.command("telegram-sync")
+def telegram_sync():
+    """Backup for bot commands: handle any Telegram messages the webhook missed."""
+    from jobtracker import bot
+
+    with session_scope() as s:
+        r = bot.sync(s, get_settings())
+    typer.echo(r.summary())
+    for e in r.errors:
+        typer.secho(f"warning: {e}", fg="yellow")
+
+
+@app.command("telegram-webhook")
+def telegram_webhook(
+    set_: Annotated[
+        bool, typer.Option("--set", help="Point Telegram at TELEGRAM_WEBHOOK_URL")
+    ] = False,
+    delete: Annotated[
+        bool, typer.Option(help="Remove the webhook (falls back to daily polling)")
+    ] = False,
+):
+    """Show, set or delete the Telegram webhook."""
+    import httpx
+
+    from jobtracker import bot
+
+    s = get_settings()
+    with httpx.Client(timeout=30) as client:
+        if set_:
+            bot.set_webhook(s, client)
+            typer.secho("Webhook set", fg="green")
+        if delete:
+            bot.api(s.telegram_bot_token, "deleteWebhook", client, drop_pending_updates=False)
+            typer.secho("Webhook deleted", fg="green")
+        info = bot.webhook_info(s, client)
+    typer.echo(
+        f"url={info.get('url') or '-'} pending={info.get('pending_update_count')} "
+        f"last_error={info.get('last_error_message') or '-'}"
     )
 
 

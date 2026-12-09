@@ -23,6 +23,8 @@ jobs:
       DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      TELEGRAM_WEBHOOK_URL: ${{ secrets.TELEGRAM_WEBHOOK_URL }}
+      TELEGRAM_WEBHOOK_SECRET: ${{ secrets.TELEGRAM_WEBHOOK_SECRET }}
       LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
       GMAIL_CLIENT_ID: ${{ secrets.GMAIL_CLIENT_ID }}
       GMAIL_CLIENT_SECRET: ${{ secrets.GMAIL_CLIENT_SECRET }}
@@ -47,5 +49,9 @@ jobs:
       - run: pip install -r requirements.txt && pip install -e . && mkdir -p .fastembed
       - name: Migrate
         run: alembic upgrade head
+      - name: Bot commands backup (handles messages the webhook missed)
+        if: ${{ !inputs.dry_run }}
+        continue-on-error: true
+        run: jt telegram-sync
       - name: Discover
         run: jt discover ${{ inputs.dry_run && '--dry-run' || '' }}

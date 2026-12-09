@@ -1,6 +1,13 @@
 {
   "dependencies": {
     "@neon/config": "^1.14.16",
-    "@neon/env": "^2.1.19"
+    "@neon/env": "^2.1.19",
+    "@neon/functions": "^0.11.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "typescript": "^7.0.2"
   }
 }

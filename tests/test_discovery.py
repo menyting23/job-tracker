@@ -90,7 +90,7 @@ def test_pipeline_filters_scores_and_notifies(session, profile, sent):
         ("Agoda", "Machine Learning Engineer"),
     ]
     assert report.digest[0].score > report.digest[1].score
-    assert len(sent) == 1 and "jt apply" in sent[0]
+    assert len(sent) == 1 and "/apply_" in sent[0]
     assert all(p.status == "notified" for p in report.digest)
     assert "LLM rerank unavailable" in sent[0]
 
@@ -188,7 +188,7 @@ def test_digest_formatting_escapes_and_splits():
     )
     [msg] = telegram.format_digest([p])
     assert "Data &lt;Analyst&gt; &amp; ML" in msg and "A&amp;B" in msg
-    assert "jt apply 1" in msg
+    assert "/apply_1 " in msg and "/dismiss_1" in msg
     many = [p] * 40
     msgs = telegram.format_digest(many)
     assert len(msgs) > 1 and all(len(m) <= 4096 for m in msgs)

@@ -106,6 +106,33 @@ The Neon CLI is a Node tool, which is why the repo has `neon.ts` and `package.js
 
 `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `LLM_API_KEY`, `PROFILE_CV_TEXT`, `PROFILE_PREFS_YAML`, and optionally `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, `GMAIL_REFRESH_TOKEN`.
 
+## Telegram bot commands
+
+Reply to the bot (@findyouajob_bot) to log things without a terminal:
+
+| Command | What it does |
+|---|---|
+| `/apply_123` (tap it in the digest) | Log an application for posting 123 |
+| `/dismiss_123` | Hide posting 123 |
+| `/matches` | Top 5 open matches |
+| `/list` | Active applications with their ids |
+| `/event 12 interview [YYYY-MM-DD] [notes]` | Log a stage change (`screen`, `oa`, `interview`, `offer`, `rejected`, `ghosted`, `withdrawn`, `followup`) |
+| `/add Company \| Role \| source` | Log an application you found yourself |
+
+How it works:
+- **Instant:** Telegram calls a webhook on a [Neon Function](bot/index.ts), which runs next to the database. It checks Telegram's secret-token header and only accepts your chat id.
+- **Shared logic:** the commands are Postgres functions (`jt_bot_*`, migration 0004), so the webhook (TypeScript) and the Python backup behave identically.
+- **No double handling:** each Telegram `update_id` is recorded once, so a message never runs twice.
+- **Retries:** the database change and the reply commit together. If either fails, the webhook returns 500 and Telegram retries.
+- **Backup at 09:00 SGT:** `jt telegram-sync` checks Telegram for undelivered messages. If there are any, it temporarily removes the webhook, handles the queue with `getUpdates`, then restores the webhook.
+
+Setup:
+1. Add `TELEGRAM_WEBHOOK_SECRET` (a random string) to `.env`.
+2. Run `alembic upgrade head`, then `neon deploy --env .env`.
+3. Set `TELEGRAM_WEBHOOK_URL=<function url>/telegram`, then run `jt telegram-webhook --set`.
+4. Add both values as GitHub secrets.
+5. `jt telegram-webhook` shows the webhook status, and `jt telegram-webhook --delete` falls back to daily polling only.
+
 ## Analytics dashboard
 
 ```bash
@@ -175,9 +202,11 @@ src/jobtracker/
   skills_taxonomy.py
   fetchers/               greenhouse.py, lever.py, ashby.py, linkedin_email.py, linkedin_page.py
   notify/telegram.py
+  bot.py                  Telegram command backup sync + webhook management
   api/                    FastAPI app + routers
 app/dashboard.py          Streamlit dashboard
+bot/index.ts              Neon Function: Telegram webhook (instant bot commands)
 scripts/make_demo_data.py synthetic demo data
-migrations/               Alembic (0001 tracker, 0002 job_postings + pgvector, 0003 skills)
+migrations/               Alembic (0001 tracker, 0002 job_postings + pgvector, 0003 skills, 0004 bot commands)
 tests/                    pytest against real Postgres (fixtures for email parsing)
 ```

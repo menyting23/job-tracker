@@ -18,7 +18,10 @@ def format_digest(postings: list, run_note: str | None = None) -> list[str]:
     """Render postings into one or more HTML messages under the size limit."""
     if not postings:
         return []
-    header = f"<b>{len(postings)} new job match{'es' if len(postings) != 1 else ''}</b>"
+    header = (
+        f"<b>{len(postings)} new job match{'es' if len(postings) != 1 else ''}</b>\n"
+        "<i>Tap /apply_N or /dismiss_N. /help for all commands.</i>"
+    )
     if run_note:
         header += f"\n<i>{_esc(run_note)}</i>"
     blocks = []
@@ -31,7 +34,7 @@ def format_digest(postings: list, run_note: str | None = None) -> list[str]:
         ]
         if p.score_reason:
             lines.append(f"<i>{_esc(p.score_reason)}</i>")
-        lines.append(f"<code>jt apply {p.id}</code>  ·  <code>jt dismiss {p.id}</code>")
+        lines.append(f"/apply_{p.id}   /dismiss_{p.id}")
         blocks.append("\n".join(lines))
     messages, current = [], header
     for block in blocks:
