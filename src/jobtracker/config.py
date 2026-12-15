@@ -57,6 +57,14 @@ class Settings(BaseSettings):
 
     companies_path: Path = ROOT / "config" / "companies.yaml"
     digest_size: int = 10
+
+    # Follow-up reminders (Phase 4), shown in the daily digest
+    reminders_enabled: bool = True
+    reminder_applied_days: int = 7
+    reminder_screen_days: int = 5
+    reminder_interview_days: int = 3
+    reminder_ghost_days: int = 30
+    reminder_repeat_days: int = 3
     skills_per_run: int = 60
 
     @field_validator("linkedin_descriptions", mode="before")

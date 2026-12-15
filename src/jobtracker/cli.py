@@ -454,5 +454,69 @@ def telegram_webhook(
     )
 
 
+# ---------------------------------------------------------------- reminders (Phase 4)
+
+
+@app.command()
+def reminders(
+    on: Annotated[str | None, typer.Option("--date", help="Evaluate as of YYYY-MM-DD")] = None,
+    all_: Annotated[bool, typer.Option("--all", help="Include snoozed / recently shown")] = False,
+):
+    """Refresh and list follow-up reminders."""
+    import html as _html
+    import re as _re
+
+    from jobtracker import reminders as rem
+
+    today = _parse_date(on) or rem.today_sgt()
+    cfg = rem.RuleConfig.from_settings(get_settings())
+    with session_scope() as s:
+        res = rem.sync(s, today, cfg)
+        typer.echo(f"created={res.created} updated={res.updated} closed={res.superseded}")
+        if all_:
+            from jobtracker.models import Reminder
+
+            rows = s.scalars(select(Reminder).where(Reminder.status != "done")).all()
+        else:
+            rows = rem.select_due(s, today, cfg)
+        if not rows:
+            typer.echo("No follow-ups due.")
+        for r in rows:
+            snooze = f" (snoozed to {r.snoozed_until})" if r.snoozed_until else ""
+            typer.echo(f"#{r.id:<4} {r.rule_triggered:<15} app #{r.application_id}{snooze}")
+            plain = _html.unescape(_re.sub(r"<[^>]+>", "", rem.render(r)))
+            typer.echo("      " + plain.replace("\n", "\n      "))
+
+
+def _reminder_sql(fn: str, reminder_id: int) -> None:
+    from sqlalchemy import text as _text
+
+    from jobtracker import reminders as rem
+
+    with session_scope() as s:
+        reply = s.execute(
+            _text(f"SELECT {fn}(:i, :d)"), {"i": reminder_id, "d": rem.today_sgt()}
+        ).scalar()
+    typer.echo(reply.replace("<b>", "").replace("</b>", ""))
+
+
+@app.command()
+def done(reminder_id: int):
+    """Mark a reminder done (logs a follow-up for follow-up reminders)."""
+    _reminder_sql("jt_reminder_done", reminder_id)
+
+
+@app.command()
+def snooze(reminder_id: int):
+    """Hide a reminder for 3 days."""
+    _reminder_sql("jt_reminder_snooze", reminder_id)
+
+
+@app.command()
+def ghost(reminder_id: int):
+    """Close the reminder's application as ghosted."""
+    _reminder_sql("jt_reminder_ghost", reminder_id)
+
+
 if __name__ == "__main__":
     app()

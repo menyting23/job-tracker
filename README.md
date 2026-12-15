@@ -27,7 +27,7 @@ Built with Python 3.12, FastAPI, Streamlit, Plotly, pandas, SQLAlchemy 2, Alembi
 | 1. Foundation | Schema, migrations, API, `jt` CLI, CSV import, demo data, tests, CI | Done |
 | 2. Discovery | Greenhouse/Lever/Ashby + LinkedIn-email fetchers, CV matching, LLM rerank, Telegram digest, daily cron | Done |
 | 3. Analytics | Funnel, response/interview rates with CIs, time-to-reply, follow-ups, discovery stats, skills-gap analysis, Streamlit dashboard, weekly Telegram skills report | Done |
-| 4. Reminders | Follow-up rule engine added to the Telegram digest | Planned |
+| 4. Reminders | Follow-up rule engine in the daily Telegram digest, with /done, /snooze and /ghost commands | Done |
 | 5–7 | Automation (Gmail event logging, calendar), Intelligence (survival analysis, models), Polish | Planned |
 
 The original design document is in [docs/handover.md](docs/handover.md).
@@ -106,6 +106,26 @@ The Neon CLI is a Node tool, which is why the repo has `neon.ts` and `package.js
 
 `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `LLM_API_KEY`, `PROFILE_CV_TEXT`, `PROFILE_PREFS_YAML`, and optionally `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, `GMAIL_REFRESH_TOKEN`.
 
+## Follow-up reminders
+
+The daily digest starts with a **Follow-ups due** section (sent even on days with no new job matches):
+
+| Rule | When |
+|---|---|
+| Follow up | Applied, no reply or activity for 7 days |
+| Check in | Recruiter screen or assessment, no update for 5 days |
+| Thank-you / nudge | Interview done, no update for 3 days |
+| Ghosted? | No activity for 30 days (you confirm with `/ghost_N`) |
+| Interview prep | An interview is dated tomorrow or today. Log it ahead with `/event 12 interview 2026-12-20 notes` |
+
+How it works:
+- Each reminder is created once per stage. It closes automatically when the application moves on, when you log a follow-up, or when the interview has passed.
+- If you ignore a reminder, it comes back every 3 days. Interview prep shows every day it applies.
+- Reply `/done_N` (logs a follow-up), `/snooze_N` (3 days) or `/ghost_N` (closes the application as ghosted). `/reminders` lists everything open.
+- Same from the terminal: `jt reminders`, `jt done N`, `jt snooze N`, `jt ghost N`.
+- Thresholds are settings: `REMINDER_APPLIED_DAYS`, `REMINDER_SCREEN_DAYS`, `REMINDER_INTERVIEW_DAYS`, `REMINDER_GHOST_DAYS` and `REMINDER_REPEAT_DAYS`.
+- The rules are in `src/jobtracker/reminders.py` and are tested with a fixed "today".
+
 ## Telegram bot commands
 
 Reply to the bot (@findyouajob_bot) to log things without a terminal:
@@ -118,6 +138,7 @@ Reply to the bot (@findyouajob_bot) to log things without a terminal:
 | `/list` | Active applications with their ids |
 | `/event 12 interview [YYYY-MM-DD] [notes]` | Log a stage change (`screen`, `oa`, `interview`, `offer`, `rejected`, `ghosted`, `withdrawn`, `followup`) |
 | `/add Company \| Role \| source` | Log an application you found yourself |
+| `/reminders`, `/done_5`, `/snooze_5`, `/ghost_5` | Follow-up reminders (see above) |
 
 How it works:
 - **Instant:** Telegram calls a webhook on a [Neon Function](bot/index.ts), which runs next to the database. It checks Telegram's secret-token header and only accepts your chat id.
@@ -207,6 +228,6 @@ src/jobtracker/
 app/dashboard.py          Streamlit dashboard
 bot/index.ts              Neon Function: Telegram webhook (instant bot commands)
 scripts/make_demo_data.py synthetic demo data
-migrations/               Alembic (0001 tracker, 0002 job_postings + pgvector, 0003 skills, 0004 bot commands)
+migrations/               Alembic (0001 tracker, 0002 job_postings + pgvector, 0003 skills, 0004 bot commands, 0005 reminders)
 tests/                    pytest against real Postgres (fixtures for email parsing)
 ```

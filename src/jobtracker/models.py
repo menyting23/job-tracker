@@ -98,6 +98,10 @@ class Reminder(Base):
     __tablename__ = "reminders"
     __table_args__ = (
         CheckConstraint("status IN ('pending', 'sent', 'done')", name="ck_reminders_status"),
+        UniqueConstraint(
+            "application_id", "rule_triggered", "trigger_key", name="uq_reminders_app_rule_key"
+        ),
+        Index("ix_reminders_status", "status"),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -105,6 +109,16 @@ class Reminder(Base):
     rule_triggered: Mapped[str] = mapped_column(String(100))
     due_date: Mapped[date] = mapped_column(Date)
     status: Mapped[str] = mapped_column(String(20), default="pending", server_default="pending")
+    # Phase 4 (migration 0005)
+    trigger_key: Mapped[str] = mapped_column(String(50), default="", server_default="")
+    detail: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    last_sent_on: Mapped[date | None] = mapped_column(Date)
+    snoozed_until: Mapped[date | None] = mapped_column(Date)
+    resolution: Mapped[str | None] = mapped_column(String(20))
+    resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+    application: Mapped[Application] = relationship()
 
 
 class JobPosting(Base):

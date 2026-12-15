@@ -257,6 +257,23 @@ with tabs["Pipeline"]:
     )
 
 with tabs["Follow-ups"]:
+    if mode == "Real":
+        st.subheader("Open reminders")
+        rem_df = pd.read_sql(
+            "SELECT r.id AS reminder, a.id AS application, a.company, a.role, "
+            "r.rule_triggered AS rule, r.detail, r.last_sent_on, r.snoozed_until "
+            "FROM reminders r JOIN applications a ON a.id = r.application_id "
+            "WHERE r.status <> 'done' ORDER BY r.due_date",
+            engine,
+        )
+        if len(rem_df):
+            st.dataframe(rem_df, hide_index=True, width="stretch")
+            st.caption(
+                "Handle them in Telegram (/done_N, /snooze_N, /ghost_N) or with "
+                "`jt done N`. They also appear in the morning digest."
+            )
+        else:
+            st.success("No open reminders.")
     st.subheader(f"No activity for {stale_days}+ days")
     s = m.stale(summary)
     if len(s):

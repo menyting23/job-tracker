@@ -14,17 +14,28 @@ def _esc(s: str | None) -> str:
     return html.escape(s or "", quote=False)
 
 
-def format_digest(postings: list, run_note: str | None = None) -> list[str]:
-    """Render postings into one or more HTML messages under the size limit."""
-    if not postings:
+def format_digest(
+    postings: list, run_note: str | None = None, reminders: list[str] | None = None
+) -> list[str]:
+    """Render follow-up reminders (pre-rendered HTML blocks) and postings into one or
+    more HTML messages under the size limit."""
+    reminders = reminders or []
+    if not postings and not reminders:
         return []
+    blocks: list[str] = []
+    if reminders:
+        n = sum(1 for b in reminders if "/done_" in b)
+        blocks.append(f"<b>Follow-ups due ({n})</b>")
+        blocks += reminders
+    if not postings:
+        return _pack(blocks)
     header = (
         f"<b>{len(postings)} new job match{'es' if len(postings) != 1 else ''}</b>\n"
         "<i>Tap /apply_N or /dismiss_N. /help for all commands.</i>"
     )
     if run_note:
         header += f"\n<i>{_esc(run_note)}</i>"
-    blocks = []
+    blocks.append(header)
     for i, p in enumerate(postings, 1):
         title = f'<a href="{_esc(p.url)}">{_esc(p.title)}</a>' if p.url else _esc(p.title)
         lines = [
@@ -36,8 +47,12 @@ def format_digest(postings: list, run_note: str | None = None) -> list[str]:
             lines.append(f"<i>{_esc(p.score_reason)}</i>")
         lines.append(f"/apply_{p.id}   /dismiss_{p.id}")
         blocks.append("\n".join(lines))
-    messages, current = [], header
-    for block in blocks:
+    return _pack(blocks)
+
+
+def _pack(blocks: list[str]) -> list[str]:
+    messages, current = [], blocks[0]
+    for block in blocks[1:]:
         if len(current) + len(block) + 2 > MAX_LEN:
             messages.append(current)
             current = block

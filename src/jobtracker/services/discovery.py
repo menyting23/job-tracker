@@ -5,12 +5,13 @@ from __future__ import annotations
 import logging
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 
 import httpx
 from sqlalchemy import func, select, tuple_
 from sqlalchemy.orm import Session
 
+from jobtracker import reminders as reminders_service
 from jobtracker.config import Settings, get_settings
 from jobtracker.fetchers import ashby, greenhouse, lever, linkedin_email, linkedin_page
 from jobtracker.fetchers.base import RawPosting
@@ -50,6 +51,7 @@ class DiscoveryReport:
     descriptions_blocked: int = 0
     descriptions_pending: int = 0
     skills_extracted: int = 0
+    reminders: int = 0
     filter_reasons: dict[str, int] = field(default_factory=dict)
 
     def summary(self) -> str:
@@ -59,7 +61,8 @@ class DiscoveryReport:
             f"llm={'yes' if self.llm_used else 'no'} digest={len(self.digest)} "
             f"sent_msgs={self.sent_messages} "
             f"li_desc={self.descriptions_fetched}/blocked={self.descriptions_blocked}"
-            f"/pending={self.descriptions_pending} skills={self.skills_extracted}"
+            f"/pending={self.descriptions_pending} skills={self.skills_extracted} "
+            f"reminders={self.reminders}"
         )
 
 
@@ -465,13 +468,22 @@ def select_digest(session: Session, profile: Profile, limit: int) -> list[JobPos
     )
 
 
-def send_digest(postings: list[JobPosting], settings: Settings, report: DiscoveryReport) -> None:
-    if not postings:
+def send_digest(
+    postings: list[JobPosting],
+    settings: Settings,
+    report: DiscoveryReport,
+    reminder_blocks: list[str] | None = None,
+) -> None:
+    if not postings and not reminder_blocks:
         return
     if not (settings.telegram_bot_token and settings.telegram_chat_id):
         raise RuntimeError("Telegram not configured (TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID)")
-    note = None if report.llm_used else "Scored by embeddings only (LLM rerank unavailable)"
-    for msg in telegram.format_digest(postings, note):
+    note = (
+        None
+        if report.llm_used or not postings
+        else "Scored by embeddings only (LLM rerank unavailable)"
+    )
+    for msg in telegram.format_digest(postings, note, reminder_blocks):
         telegram.send_message(settings.telegram_bot_token, settings.telegram_chat_id, msg)
         report.sent_messages += 1
     now = datetime.now(UTC)
@@ -490,6 +502,7 @@ def run_discovery(
     send: bool = True,
     rescore: bool = False,
     extract_skills: bool = True,
+    today: date | None = None,
 ) -> DiscoveryReport:
     settings = settings or get_settings()
     profile = profile or load_profile(settings)
@@ -503,8 +516,21 @@ def run_discovery(
     score_postings(session, to_score, profile, companies, report, settings)
     rerank_pool(session, profile, companies, settings, report)
     report.digest = select_digest(session, profile, settings.digest_size)
+    due_reminders = []
+    if send and settings.reminders_enabled:
+        try:
+            today = today or reminders_service.today_sgt()
+            cfg = reminders_service.RuleConfig.from_settings(settings)
+            reminders_service.sync(session, today, cfg)
+            due_reminders = reminders_service.select_due(session, today, cfg)
+        except Exception as exc:  # reminders must never block the job digest
+            report.warnings.append(f"reminders: failed ({exc})")
+            due_reminders = []
+    report.reminders = len(due_reminders)
     if send:
-        send_digest(report.digest, settings, report)
+        shown = due_reminders[: reminders_service.MAX_IN_DIGEST]
+        send_digest(report.digest, settings, report, reminders_service.digest_blocks(due_reminders))
+        reminders_service.mark_sent(shown, today)
     if extract_skills and send:  # dry runs must not commit
         try:
             todo = skills_service.postings_needing_skills(session, limit=settings.skills_per_run)
