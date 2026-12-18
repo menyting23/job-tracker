@@ -184,3 +184,24 @@ class SkillSnapshot(Base):
     taken_on: Mapped[date] = mapped_column(Date, unique=True)
     postings: Mapped[int] = mapped_column(Integer)
     report: Mapped[dict] = mapped_column(JSONB)
+
+
+class SkillEvidence(Base):
+    """What you told the bot about a skill gap (migration 0006)."""
+
+    __tablename__ = "skill_evidence"
+    __table_args__ = (
+        CheckConstraint(
+            "status IN ('asked', 'have', 'partial', 'none')", name="ck_skill_evidence_status"
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    skill_key: Mapped[str] = mapped_column(String(100), unique=True)
+    skill: Mapped[str] = mapped_column(String(100))
+    status: Mapped[str] = mapped_column(String(20), default="asked", server_default="asked")
+    detail: Mapped[str | None] = mapped_column(Text)
+    bullet: Mapped[str | None] = mapped_column(Text)
+    source: Mapped[str] = mapped_column(String(20), default="chat", server_default="chat")
+    asked_on: Mapped[date | None] = mapped_column(Date)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

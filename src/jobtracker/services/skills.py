@@ -16,7 +16,7 @@ import time
 from datetime import UTC, datetime
 from functools import lru_cache
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from jobtracker.config import Settings
@@ -408,6 +408,44 @@ def posting_dicts(session: Session) -> list[dict]:
     ]
 
 
+# ---------------------------------------------------------------- CV structure + evidence
+
+SKILLS_HEADING = re.compile(
+    r"^\s*(technical\s+)?skills(\s*(and|&)\s*certifications)?\s*:?\s*$", re.I | re.M
+)
+
+
+def split_cv(cv_text: str) -> tuple[str, str | None]:
+    """(experience part, skills-section part). Skills part is None if there's no heading."""
+    m = SKILLS_HEADING.search(cv_text)
+    if not m:
+        return cv_text, None
+    return cv_text[: m.start()], cv_text[m.end() :]
+
+
+def listed_only_skills(cv_text: str) -> set[str]:
+    """Skills named in the skills section but never shown in an experience bullet."""
+    experience, skills_part = split_cv(cv_text)
+    if skills_part is None:
+        return set()
+    shown = expand_implied(keyword_skills(experience))
+    return set(keyword_skills(skills_part)) - shown
+
+
+def load_evidence(session: Session) -> dict[str, dict]:
+    from jobtracker.models import SkillEvidence
+
+    out = {}
+    for e in session.scalars(select(SkillEvidence)):
+        out[canonical(e.skill).lower()] = {
+            "id": e.id,
+            "status": e.status,
+            "detail": e.detail,
+            "bullet": e.bullet,
+        }
+    return out
+
+
 def build_gap_report(
     session: Session,
     settings: Settings,
@@ -431,7 +469,107 @@ def build_gap_report(
             covered = fuzzy_covered(needed, cv)
         except Exception as exc:  # embeddings unavailable
             warnings.append(f"skills: fuzzy matching skipped ({exc})")
-    return build_report(postings, cv, covered, role=role, min_score=min_score), cv, covered
+    listed = {s.lower() for s in listed_only_skills(cv_text)}
+    proven = {s for s in [*cv, *covered] if s.lower() not in listed}
+    report = build_report(
+        postings,
+        cv,
+        covered,
+        role=role,
+        min_score=min_score,
+        evidence=load_evidence(session),
+        proven=proven,
+    )
+    return report, cv, covered
+
+
+# ---------------------------------------------------------------- weekly questions + bullets
+
+QUESTIONS_PER_WEEK = 2
+
+
+def ensure_questions(session: Session, report, today, n: int = QUESTIONS_PER_WEEK):
+    """Pick this week's skill questions: top gaps never asked, then unanswered ones
+    asked over a week ago. Creates/updates skill_evidence rows ('asked')."""
+    from datetime import timedelta
+
+    from jobtracker.models import SkillEvidence
+
+    unknown = report.unknown()
+    fresh = [r for r in unknown if r.evidence is None]
+    stale = [r for r in unknown if r.evidence == "asked"]
+    picked = []
+    for r in fresh + stale:
+        if len(picked) >= n:
+            break
+        row = session.scalars(
+            select(SkillEvidence).where(SkillEvidence.skill_key == r.skill.lower())
+        ).first()
+        if row is None:
+            row = SkillEvidence(skill_key=r.skill.lower(), skill=r.skill, status="asked",
+                                source="weekly")  # fmt: skip
+            session.add(row)
+        elif row.asked_on and (today - row.asked_on) < timedelta(days=7):
+            continue
+        row.asked_on = today
+        session.flush()
+        r.evidence, r.evidence_id = "asked", row.id
+        picked.append(r)
+    return picked
+
+
+BULLET_SYSTEM = (
+    "You write one resume bullet. Use ONLY facts in the candidate's note and CV. Never "
+    "invent numbers, tools, employers or outcomes. Start with a strong past-tense verb, name "
+    "the skill explicitly, max 30 words. If a metric would help but isn't given, end with "
+    '[ADD: metric]. Return JSON {"bullet": "..."}.'
+)
+
+
+def suggest_bullets(session: Session, settings: Settings, cv_text: str, warnings: list[str]):
+    """Write a suggested CV bullet for 'have' evidence that has details but no bullet."""
+    from jobtracker.models import SkillEvidence
+
+    todo = session.scalars(
+        select(SkillEvidence).where(
+            SkillEvidence.status == "have",
+            SkillEvidence.bullet.is_(None),
+            SkillEvidence.detail.is_not(None),
+        )
+    ).all()
+    if not todo or not settings.llm_api_key:
+        return 0
+    from openai import OpenAI
+
+    client = OpenAI(base_url=settings.llm_base_url, api_key=settings.llm_api_key, timeout=60,
+                    max_retries=0)  # fmt: skip
+    n = 0
+    for e in todo:
+        try:
+            resp = _with_rate_limit_retry(
+                lambda e=e: client.chat.completions.create(
+                    model=settings.llm_model,
+                    temperature=0,
+                    response_format={"type": "json_object"},
+                    messages=[
+                        {"role": "system", "content": BULLET_SYSTEM},
+                        {
+                            "role": "user",
+                            "content": f"SKILL: {e.skill}\nNOTE: {e.detail}\n\n"
+                            f"CV:\n{cv_text[:3500]}",
+                        },
+                    ],
+                )
+            )
+            bullet = json.loads(resp.choices[0].message.content or "{}").get("bullet")
+            if isinstance(bullet, str) and bullet.strip():
+                e.bullet = bullet.strip()[:400]
+                n += 1
+        except Exception as exc:
+            warnings.append(f"skills: bullet suggestion for {e.skill} failed ({exc})")
+            break
+    session.flush()
+    return n
 
 
 def send_weekly_report(session: Session, settings: Settings, cv_text: str, warnings: list[str]):
@@ -441,15 +579,21 @@ def send_weekly_report(session: Session, settings: Settings, cv_text: str, warni
     from jobtracker.models import SkillSnapshot
     from jobtracker.notify import telegram
 
+    suggest_bullets(session, settings, cv_text, warnings)
     report, _, _ = build_gap_report(session, settings, cv_text, warnings)
     today = date.today()
+    questions = ensure_questions(session, report, today)
     previous = session.scalars(
         select(SkillSnapshot)
         .where(SkillSnapshot.taken_on <= today - timedelta(days=6))
         .order_by(SkillSnapshot.taken_on.desc())
         .limit(1)
     ).first()
-    text = format_weekly(report, previous.report if previous else None)
+    text = format_weekly(report, previous.report if previous else None, questions=questions)
+    text += (
+        "\n\n<i>Refresh your resume: run <code>jt skills --panel-brief</code> and pass the brief "
+        "to /hiring-panel.</i>"
+    )
     if not (settings.telegram_bot_token and settings.telegram_chat_id):
         raise RuntimeError("Telegram not configured (TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID)")
     telegram.send_message(settings.telegram_bot_token, settings.telegram_chat_id, text)
@@ -462,3 +606,69 @@ def send_weekly_report(session: Session, settings: Settings, cv_text: str, warni
         )
     session.flush()
     return text
+
+
+# ---------------------------------------------------------------- hiring-panel brief
+
+
+def panel_brief(session: Session, report, cv_path: str | None = None, samples: int = 3) -> str:
+    """Markdown 'job posting' for /hiring-panel: what matched jobs actually ask for, plus
+    the facts the candidate confirmed (so the panel can use them without inventing)."""
+    from datetime import date
+
+    def skill_line(r) -> str:
+        req = f", required in {r.required}" if r.required else ""
+        return f"- {r.skill}: {r.share:.0%} of postings ({r.postings}{req})"
+
+    top = [r for r in report.rows if r.postings >= 3 and r.category != "soft"][:20]
+    roles: dict[str, int] = {}
+    for r in report.rows:
+        for k, v in r.by_role.items():
+            roles[k] = max(roles.get(k, 0), v)
+    lines = [
+        f"# Target job brief ({date.today():%d %b %Y})",
+        "",
+        f"Built by job-tracker from {report.postings} job postings that matched my profile "
+        "(Singapore / Remote APAC / Bangkok; AI/ML Engineer, Data Analyst, Data Engineer, "
+        "Software Engineer; early-to-mid level). Treat this as the job posting.",
+        "",
+        "## Skills these jobs ask for (most requested first)",
+        *[skill_line(r) for r in top],
+    ]
+    add = report.add_to_cv() + report.listed_only()
+    if add:
+        lines += [
+            "",
+            "## Experience I have that my resume doesn't show (confirmed by me)",
+            "Use these facts in the rebuilt resume. They are true; don't add more.",
+        ]
+        for r in add:
+            fact = r.detail or "(listed in my skills section; no bullet shows it yet)"
+            lines.append(f"- **{r.skill}**: {fact}")
+            if r.bullet:
+                lines.append(f"  - Suggested bullet: {r.bullet}")
+    learn = report.to_learn()
+    if learn:
+        lines += ["", "## Real gaps (do NOT claim these)",
+                  *[f"- {r.skill}" + (" (some experience: " + r.detail + ")"
+                                      if r.evidence == "partial" and r.detail else "")
+                    for r in learn]]  # fmt: skip
+    unknown = report.unknown(top=8)
+    if unknown:
+        lines += ["", "## Not confirmed either way (ask me before using)",
+                  ", ".join(r.skill for r in unknown)]  # fmt: skip
+    sample = session.scalars(
+        select(JobPosting)
+        .where(JobPosting.status != "filtered", JobPosting.score.is_not(None),
+               func.length(JobPosting.description) > 500)
+        .order_by(JobPosting.score.desc())
+        .limit(samples)
+    ).all()  # fmt: skip
+    if sample:
+        lines += ["", "## Example postings (top matches)"]
+        for p in sample:
+            lines += ["", f"### {p.title}, {p.company} ({p.location or ''})",
+                      (p.description or "")[:1500].strip()]  # fmt: skip
+    if cv_path:
+        lines += ["", "---", f"Run: `/hiring-panel {cv_path} <this file>`"]
+    return "\n".join(lines) + "\n"

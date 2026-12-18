@@ -318,6 +318,10 @@ def skills(
     refresh_cv: Annotated[bool, typer.Option(help="Re-extract skills from the CV")] = False,
     top: Annotated[int, typer.Option("--top", "-n")] = 15,
     include_soft: Annotated[bool, typer.Option(help="Include soft skills/languages")] = False,
+    panel_brief: Annotated[
+        Path | None,
+        typer.Option("--panel-brief", help="Write a target-job brief for /hiring-panel"),
+    ] = None,
 ):
     """Skills gap: what matched postings ask for that your CV lacks."""
     from jobtracker.profile import load_profile
@@ -340,6 +344,13 @@ def skills(
         report, cv, covered = sk.build_gap_report(
             s, settings, cv_text, warnings, role=role, min_score=min_score
         )
+        if panel_brief:
+            pdf = ROOT / "profile" / "Menila_Ting_Resume_AIE.pdf"
+            panel_brief.write_text(
+                sk.panel_brief(s, report, str(pdf) if pdf.exists() else None), encoding="utf-8"
+            )
+            typer.secho(f"Wrote {panel_brief}", fg="green")
+            typer.echo(f"Next, in opencode: /hiring-panel {pdf} {panel_brief.resolve()}")
     for w in warnings:
         typer.secho(f"warning: {w}", fg="yellow")
     typer.echo(
@@ -347,13 +358,26 @@ def skills(
         f"descriptions); CV skills: {len(cv)}"
         + (f"; fuzzy-covered: {', '.join(sorted(covered))}" if covered else "")
     )
-    typer.secho("\nMissing from your CV (weighted share of postings):", bold=True)
-    for r in report.missing(include_soft=include_soft, top=top):
+    typer.secho("\nMissing from your CV, not answered yet (weighted share):", bold=True)
+    for r in (
+        report.unknown(top=top) if not include_soft else report.missing(include_soft=True, top=top)
+    ):
         roles = ", ".join(f"{k}:{v}" for k, v in sorted(r.by_role.items(), key=lambda x: -x[1]))
         typer.echo(
             f"  {r.share:5.0%}  {r.skill:<28} {r.postings:>3} postings, "
             f"{r.required} required  [{roles}]"
         )
+    for title, rows in [
+        ("\nYou have these, but your CV doesn't show them:", report.add_to_cv()),
+        ("\nIn your skills list, but no bullet proves them:", report.listed_only()),
+        ("\nReal gaps to learn:", report.to_learn()),
+    ]:
+        if rows:
+            typer.secho(title, bold=True)
+            for r in rows:
+                typer.echo(f"  {r.share:5.0%}  {r.skill:<28} {r.detail or ''}")
+                if r.bullet:
+                    typer.echo(f"         suggested: {r.bullet}")
     typer.secho("\nIn demand and on your CV:", bold=True)
     for r in report.strengths(top=10):
         typer.echo(f"  {r.share:5.0%}  {r.skill:<28} {r.postings:>3} postings")
@@ -516,6 +540,41 @@ def snooze(reminder_id: int):
 def ghost(reminder_id: int):
     """Close the reminder's application as ghosted."""
     _reminder_sql("jt_reminder_ghost", reminder_id)
+
+
+@app.command()
+def evidence(
+    skill: Annotated[str | None, typer.Argument(help="Skill name; omit to list")] = None,
+    status: Annotated[str | None, typer.Argument(help="have | partial | none")] = None,
+    detail: Annotated[str | None, typer.Option(help="Where and what you did")] = None,
+    bullet: Annotated[str | None, typer.Option(help="Suggested CV bullet")] = None,
+):
+    """Record or list what you have for a skill gap (same as /have in Telegram)."""
+    from sqlalchemy import text as _text
+
+    from jobtracker.models import SkillEvidence
+
+    with session_scope() as s:
+        if skill and status:
+            if status not in ("have", "partial", "none"):
+                typer.secho("status must be have, partial or none", fg="red")
+                raise typer.Exit(1)
+            reply = s.execute(
+                _text("SELECT jt_evidence_set(:k, :st, :d)"),
+                {"k": skill, "st": status, "d": detail},
+            ).scalar()
+            e = s.scalars(
+                select(SkillEvidence).where(SkillEvidence.skill_key == skill.lower())
+            ).first()
+            if e is not None:
+                e.source = "cli"
+                if bullet:
+                    e.bullet = bullet
+            typer.echo(reply.replace("<b>", "").replace("</b>", ""))
+        for e in s.scalars(select(SkillEvidence).order_by(SkillEvidence.skill)):
+            typer.echo(f"#{e.id:<3} {e.skill:<16} {e.status:<8} {e.detail or ''}")
+            if e.bullet:
+                typer.echo(f"     bullet: {e.bullet}")
 
 
 if __name__ == "__main__":

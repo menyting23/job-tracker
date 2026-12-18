@@ -44,6 +44,23 @@ class SkillRow:
     nice_to_have: int = 0
     by_role: dict[str, int] = field(default_factory=dict)
     examples: list[str] = field(default_factory=list)
+    # What you told the bot: have / partial / none / asked (None = never asked)
+    evidence: str | None = None
+    evidence_id: int | None = None
+    detail: str | None = None
+    bullet: str | None = None
+    # On the CV but only in the skills list, not shown in any experience bullet
+    unproven: bool = False
+
+    @property
+    def status(self) -> str:
+        if self.have:
+            return "listed_only" if self.unproven else "on_cv"
+        if self.evidence == "have":
+            return "add_to_cv"
+        if self.evidence in ("partial", "none"):
+            return "to_learn"
+        return "unknown"
 
     def as_dict(self) -> dict:
         return {
@@ -57,6 +74,10 @@ class SkillRow:
             "nice_to_have": self.nice_to_have,
             "by_role": dict(self.by_role),
             "examples": list(self.examples),
+            "status": self.status,
+            "evidence": self.evidence,
+            "detail": self.detail,
+            "bullet": self.bullet,
         }
 
 
@@ -72,9 +93,35 @@ class GapReport:
         out = [
             r
             for r in self.rows
-            if not r.have and r.postings >= min_postings and (include_soft or r.category != "soft")
+            if not r.have
+            and r.evidence != "have"
+            and r.postings >= min_postings
+            and (include_soft or r.category != "soft")
         ]
         return out[:top] if top else out
+
+    def _by_status(self, status: str, min_postings: int, top: int | None) -> list[SkillRow]:
+        out = [
+            r
+            for r in self.rows
+            if r.status == status and r.postings >= min_postings and r.category != "soft"
+        ]
+        return out[:top] if top else out
+
+    def add_to_cv(self, min_postings: int = MIN_POSTINGS, top: int | None = None):
+        """Experience you have (you told the bot) that your CV doesn't mention."""
+        return self._by_status("add_to_cv", min_postings, top)
+
+    def listed_only(self, min_postings: int = MIN_POSTINGS, top: int | None = None):
+        """In your skills list, but no experience bullet shows it."""
+        return self._by_status("listed_only", min_postings, top)
+
+    def to_learn(self, min_postings: int = MIN_POSTINGS, top: int | None = None):
+        return self._by_status("to_learn", min_postings, top)
+
+    def unknown(self, min_postings: int = MIN_POSTINGS, top: int | None = None):
+        """Gaps you haven't been asked about yet (or haven't answered)."""
+        return self._by_status("unknown", min_postings, top)
 
     def strengths(self, min_postings: int = MIN_POSTINGS, top: int | None = None) -> list[SkillRow]:
         out = [r for r in self.rows if r.have and r.postings >= min_postings]
@@ -97,9 +144,15 @@ def build_report(
     covered: set[str] | None = None,
     role: str | None = None,
     min_score: float | None = None,
+    evidence: dict[str, dict] | None = None,
+    proven: set[str] | None = None,
 ) -> GapReport:
-    """`covered`: extra skill names treated as present (e.g. fuzzy matches of CV skills)."""
+    """`covered`: extra skill names treated as present (e.g. fuzzy matches of CV skills).
+    `evidence`: {skill_lower: {"status", "id", "detail", "bullet"}} from skill_evidence.
+    `proven`: skills shown in the CV's experience section (None = don't check)."""
     have = {s.lower() for s in cv_skills} | {s.lower() for s in (covered or set())}
+    evidence = evidence or {}
+    proven_l = None if proven is None else {s.lower() for s in proven}
     selected = [
         p
         for p in postings
@@ -130,7 +183,17 @@ def build_report(
             seen.add(key)
             row = rows.get(key)
             if row is None:
-                row = rows[key] = SkillRow(skill=name, category=_category(name), have=key in have)
+                ev = evidence.get(key) or {}
+                row = rows[key] = SkillRow(
+                    skill=name,
+                    category=_category(name),
+                    have=key in have,
+                    evidence=ev.get("status"),
+                    evidence_id=ev.get("id"),
+                    detail=ev.get("detail"),
+                    bullet=ev.get("bullet"),
+                    unproven=proven_l is not None and key in have and key not in proven_l,
+                )
             row.postings += 1
             row.weight += w
             imp = s.get("importance") if isinstance(s, dict) else None
@@ -170,30 +233,79 @@ def deltas(current: dict, previous: dict | None) -> dict[str, float | None]:
     }
 
 
-def format_weekly(report: GapReport, previous: dict | None = None, top: int = 8) -> str:
-    snap = report.snapshot()
-    change = deltas(snap, previous)
+def _demand(r: SkillRow) -> str:
+    req = f", required in {r.required}" if r.required else ""
+    return f"{r.share:.0%} of postings ({r.postings}{req})"
+
+
+def format_weekly(
+    report: GapReport,
+    previous: dict | None = None,
+    top: int = 8,
+    questions: list[SkillRow] | None = None,
+) -> str:
+    """Weekly Telegram message.
+
+    Sections: experience to add to the CV (with suggested bullets), skills listed but
+    not shown in any bullet, real gaps to learn, gaps not asked about yet, the
+    question(s) of the week, and in-demand strengths.
+    """
+    change = deltas(report.snapshot(), previous)
+
+    def trend(r: SkillRow) -> str:
+        if previous is None:
+            return ""
+        d = change.get(r.skill)
+        return " (new)" if d is None else f" ({d:+.1f} pts)"
+
+    e = html.escape
     lines = [
         "<b>Weekly skills gap</b>",
         f"<i>Based on {report.postings} matched postings "
         f"({report.postings_with_description} with full descriptions)</i>",
-        "",
-        "<b>Most-requested skills missing from your CV</b>",
     ]
-    missing = report.missing(top=top)
-    if not missing:
-        lines.append("None above the minimum sample yet.")
-    for i, r in enumerate(missing, 1):
-        d = change.get(r.skill)
-        trend = "" if previous is None else (" (new)" if d is None else f" ({d:+.1f} pts)")
-        req = f", required in {r.required}" if r.required else ""
-        lines.append(
-            f"{i}. {html.escape(r.skill)}: {r.share:.0%} of postings ({r.postings}{req}){trend}"
-        )
-    strengths = report.strengths(top=5)
+    add = report.add_to_cv(top=5)
+    if add:
+        lines += ["", "<b>You have these, but your CV doesn't show them</b>"]
+        for r in add:
+            lines.append(f"• <b>{e(r.skill)}</b>: {_demand(r)}")
+            if r.bullet:
+                lines.append(f"  Suggested bullet: <i>{e(r.bullet)}</i>")
+            elif r.detail:
+                lines.append(f"  You said: {e(r.detail)}")
+    listed = report.listed_only(top=5)
+    if listed:
+        lines += ["", "<b>In your skills list, but no bullet proves them</b>"]
+        for r in listed:
+            hint = f" Suggested: <i>{e(r.bullet)}</i>" if r.bullet else ""
+            lines.append(f"• <b>{e(r.skill)}</b>: {_demand(r)}.{hint}")
+    learn = report.to_learn(top=top)
+    if learn:
+        lines += ["", "<b>Real gaps to learn</b>"]
+        for i, r in enumerate(learn, 1):
+            note = " (some experience)" if r.evidence == "partial" else ""
+            lines.append(f"{i}. {e(r.skill)}{note}: {_demand(r)}{trend(r)}")
+    unknown = report.unknown(top=top)
+    asked = {q.skill for q in (questions or [])}
+    rest = [r for r in unknown if r.skill not in asked]
+    if rest:
+        lines += ["", "<b>Other missing skills (not asked yet)</b>"]
+        lines.append(", ".join(f"{e(r.skill)} {r.share:.0%}{trend(r)}" for r in rest))
+    if questions:
+        lines += ["", "<b>Question of the week</b>"]
+        for q in questions:
+            lines.append(
+                f"Have you used <b>{e(q.skill)}</b>? It's in {_demand(q)}.\n"
+                f"/have_{q.evidence_id} where and what you did\n"
+                f"/some_{q.evidence_id} a little: what you did\n"
+                f"/nohave_{q.evidence_id}"
+            )
+    if not (add or listed or learn or rest or questions):
+        lines += ["", "No gaps above the minimum sample yet."]
+    strengths = [r for r in report.strengths(top=8) if not r.unproven][:5]
     if strengths:
-        lines += ["", "<b>In-demand skills you have (emphasise these)</b>"]
-        lines.append(", ".join(f"{html.escape(r.skill)} ({r.share:.0%})" for r in strengths))
+        lines += ["", "<b>In-demand skills you show (emphasise these)</b>"]
+        lines.append(", ".join(f"{e(r.skill)} ({r.share:.0%})" for r in strengths))
     return "\n".join(lines)
 
 

@@ -139,6 +139,7 @@ Reply to the bot (@findyouajob_bot) to log things without a terminal:
 | `/event 12 interview [YYYY-MM-DD] [notes]` | Log a stage change (`screen`, `oa`, `interview`, `offer`, `rejected`, `ghosted`, `withdrawn`, `followup`) |
 | `/add Company \| Role \| source` | Log an application you found yourself |
 | `/reminders`, `/done_5`, `/snooze_5`, `/ghost_5` | Follow-up reminders (see above) |
+| `/have_7 …`, `/some_7 …`, `/nohave_7`, `/evidence` | Answer the weekly skills question (see Skill evidence) |
 
 How it works:
 - **Instant:** Telegram calls a webhook on a [Neon Function](bot/index.ts), which runs next to the database. It checks Telegram's secret-token header and only accepts your chat id.
@@ -199,6 +200,30 @@ How it works:
 
 Caveats: the results reflect the companies and alerts you track, not the whole market. Skills you have but didn't put on your CV will show as missing, which is still a hint to add them.
 
+### Skill evidence and /hiring-panel
+
+A gap isn't always a missing skill. Sometimes the resume just doesn't show it. The report sorts every in-demand skill into one of these groups:
+
+| Status | Meaning |
+|---|---|
+| `add_to_cv` | You confirmed you have it, but the resume never mentions it. The report gives a suggested bullet. |
+| `listed_only` | It's in the resume's skills section, but no experience bullet proves it |
+| `to_learn` | You said you don't have it, or only a little (`partial`) |
+| `unknown` | Not asked yet |
+
+How to answer:
+- **The weekly Telegram report** asks about the top 2 unanswered gaps. Reply `/have_N where and what you did`, `/some_N …` or `/nohave_N`. Or answer by name: `/have Docker | details`.
+- **From the terminal:** `jt evidence SKILL have --detail "..." --bullet "..."`. `jt evidence` lists everything.
+- **Suggested bullets** are written by the LLM from your own note and CV only. Unknown facts become `[ADD: ...]`.
+
+`jt skills --panel-brief brief.md` writes a target-job brief for the `/hiring-panel` skill, so the panel reviews your resume against real postings instead of assumed ones. It contains:
+- the most-requested skills from your matched postings
+- the facts you confirmed (so they can be used without inventing anything)
+- the real gaps it must not claim
+- three example postings
+
+Then run `/hiring-panel profile/Menila_Ting_Resume_AIE.pdf brief.md` in opencode.
+
 ### LinkedIn job descriptions (optional, best effort)
 
 LinkedIn alert emails contain only a title, company and location. With `linkedin_descriptions: true` in `config/companies.yaml`, or `LINKEDIN_DESCRIPTIONS=1` (a repository *variable* for the cloud run):
@@ -228,6 +253,6 @@ src/jobtracker/
 app/dashboard.py          Streamlit dashboard
 bot/index.ts              Neon Function: Telegram webhook (instant bot commands)
 scripts/make_demo_data.py synthetic demo data
-migrations/               Alembic (0001 tracker, 0002 job_postings + pgvector, 0003 skills, 0004 bot commands, 0005 reminders)
+migrations/               Alembic (0001 tracker, 0002 job_postings + pgvector, 0003 skills, 0004 bot commands, 0005 reminders, 0006 skill evidence)
 tests/                    pytest against real Postgres (fixtures for email parsing)
 ```

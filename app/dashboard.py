@@ -486,6 +486,7 @@ with tabs["Skills gap"]:
                 pd.DataFrame([r.as_dict() for r in report.missing(include_soft=include_soft)])[
                     [
                         "skill",
+                        "status",
                         "category_label",
                         "postings",
                         "share",
@@ -498,6 +499,20 @@ with tabs["Skills gap"]:
                 else pd.DataFrame(),
                 hide_index=True,
                 width="stretch",
+            )
+        add_rows = report.add_to_cv() + report.listed_only()
+        if add_rows:
+            st.subheader("You have these, but your CV doesn't show them")
+            st.dataframe(
+                pd.DataFrame([r.as_dict() for r in add_rows])[
+                    ["skill", "status", "share", "postings", "detail", "bullet"]
+                ],
+                hide_index=True,
+                width="stretch",
+            )
+            st.caption(
+                "listed_only = in your skills list but no experience bullet proves it. "
+                "Answer the weekly Telegram question or use `jt evidence` to add more."
             )
         with st.expander(f"Skills read from the CV ({len(cv)})"):
             st.write(", ".join(cv))
